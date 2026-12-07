@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps</title>
+<meta name="claude:search" content="Apps is a playful home screen of pretend apps built from scratch, with its own private search engine called Little Ducks. Tap an app to open a working mini version: video players, live streams, chat bots, a music studio, photo feeds, messengers and a games arcade with Snake, Flappy Duck, Pong and more. The cover shows a cartoon dog and cat tumbling in a dust cloud. It works like a phone launcher or start page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, friendly, kid-proud — a pocket arcade, not an office tool
+   IDEA: a phone home screen sitting on a duck pond
+   PICTURE: cartoon dog-vs-cat dust-cloud brawl on the cover
+   COLOUR and TYPE: pond blue ground, duck yellow lead, coral accent; Fredoka rounded
+   LAYOUT: cover band with search, app grid, games row; every app opens full screen */
+:root{color-scheme:light dark;--bg:light-dark(#e6f3fb,#0e2131);--panel:light-dark(#ffffff,#173247);--panel2:light-dark(#d4e9f5,#21445e);--ink:light-dark(#0e2131,#eef6fb);--mute:light-dark(#4a6274,#a4bfd1);--line:light-dark(#bcd6e5,#2b5270);--duck:#ffc83a;--teal:#12a089;--coral:#ff5470;--app:#ffc83a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--duck);outline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--duck);color:#1b1300;font-weight:600}
+.btn.alt{background:var(--panel2);color:var(--ink)}.btn.sm{min-height:36px;padding:6px 14px;font-size:15px}
+.mute{color:var(--mute)}.tiny{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px}
+.logo svg{width:38px;height:38px}
+.pill{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.cover{margin:0 max(4vw,16px);border-radius:28px;overflow:hidden;background:linear-gradient(#7fd0ff,#c9ecff 55%,#8fd36b 55%,#5cb84a);position:relative;box-shadow:0 10px 30px #0003}
+.cover svg{display:block;width:100%;height:auto;max-height:340px}
+.cover h1{position:absolute;left:clamp(16px,4vw,36px);top:clamp(10px,3vw,26px);font-size:clamp(34px,6vw,56px);color:#0e2131;text-shadow:0 2px 0 #fff8}
+.cover .cap{position:absolute;right:14px;bottom:10px;font-size:13px;color:#16391a;background:#ffffffb0;border-radius:999px;padding:2px 10px}
+.fight{transform-origin:300px 175px;animation:wob .5s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(1.03)}}
+</style>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#12a089"/><ellipse cx="21" cy="26" rx="11" ry="7" fill="#ffc83a"/><circle cx="16" cy="16" r="7" fill="#ffc83a"/><path d="M8 16l-5 2 5 2z" fill="#ff8a1f"/><circle cx="15" cy="14.5" r="1.6" fill="#0e2131"/></svg>Apps</div>
+  <div class="pill" title="Searches are never saved or sent anywhere">🔒 Private mode</div>
+</header>
+
+<section class="cover" aria-label="Cover picture: a cartoon dog fighting a cat">
+  <h1>Apps</h1>
+  <svg viewBox="0 0 600 320" role="img" aria-label="A cartoon dog and cat fighting in a dust cloud">
+    <ellipse cx="300" cy="292" rx="230" ry="18" fill="#3f8f33" opacity=".5"/>
+    <g class="fight">
+      <!-- dust cloud -->
+      <g fill="#f6f1e6" stroke="#cbbfa8" stroke-width="4">
+        <circle cx="230" cy="200" r="62"/><circle cx="300" cy="150" r="78"/><circle cx="370" cy="200" r="62"/><circle cx="300" cy="225" r="64"/><circle cx="250" cy="130" r="44"/><circle cx="352" cy="128" r="46"/>
+      </g>
+      <g fill="#f6f1e6"><circle cx="300" cy="185" r="70"/><circle cx="262" cy="180" r="50"/><circle cx="338" cy="180" r="50"/></g>
+      <!-- legs and paws -->
+      <g stroke="#0e2131" stroke-width="3">
+        <rect x="186" y="246" width="26" height="46" rx="12" fill="#c98a4b" transform="rotate(25 199 260)"/>
+        <ellipse cx="180" cy="292" rx="20" ry="11" fill="#e2b07c"/>
+        <rect x="392" y="80" width="24" height="44" rx="12" fill="#f2a541" transform="rotate(35 404 100)"/>
+        <ellipse cx="425" cy="78" rx="16" ry="13" fill="#ffd7a0"/>
+        <path d="M418 66l-3-8M426 64l0-9M434 67l4-8" stroke-linecap="round"/>
+        <path d="M380 260c40 10 60-10 66-40" fill="none" stroke="#f2a541" stroke-width="16" stroke-linecap="round"/>
+        <path d="M216 92c-30-20-36-46-24-60" fill="none" stroke="#c98a4b" stroke-width="13" stroke-linecap="round"/>
+      </g>
+      <!-- dog head -->
+      <g stroke="#0e2131" stroke-width="3">
+        <ellipse cx="150" cy="150" rx="22" ry="40" fill="#7a4a23" transform="rotate(25 150 150)"/>
+        <circle cx="190" cy="160" r="50" fill="#c98a4b"/>
+        <ellipse cx="225" cy="176" rx="34" ry="24" fill="#e8c095"/>
+        <ellipse cx="252" cy="166" rx="11" ry="8" fill="#0e2131"/>
+        <ellipse cx="178" cy="140" rx="13" ry="14" fill="#fff"/><circle cx="183" cy="142" r="6" fill="#0e2131" stroke="none"/>
+        <ellipse cx="210" cy="136" rx="11" ry="12" fill="#fff"/><circle cx="214" cy="138" r="5" fill="#0e2131" stroke="none"/>
+        <path d="M164 122l26 10M202 124l20-6" stroke-width="5" stroke-linecap="round"/>
+        <path d="M206 190q22 22 44 2z" fill="#a8233b"/>
+        <path d="M212 192l4 8 4-7 4 8 4-8" fill="#fff" stroke-width="2"/>
+      </g>
+      <!-- cat head -->
+      <g stroke="#0e2131" stroke-width="3">
+        <path d="M372 112l-6-52 40 30zM442 98l26-46 8 52z" fill="#f2a541"/>
+        <path d="M376 104l-2-30 22 18zM448 92l16-26 2 30z" fill="#ff9fb0" stroke="none"/>
+        <circle cx="415" cy="150" r="48" fill="#f2a541"/>
+        <path d="M400 108q6 10 2 20M415 104v18M430 108q-6 10-2 20" stroke="#b86a12" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="396" cy="146" rx="12" ry="13" fill="#b6f07a"/><ellipse cx="397" cy="147" rx="3" ry="10" fill="#0e2131" stroke="none"/>
+        <ellipse cx="432" cy="146" rx="12" ry="13" fill="#b6f07a"/><ellipse cx="431" cy="147" rx="3" ry="10" fill="#0e2131" stroke="none"/>
+        <path d="M382 128l22 8M450 128l-22 8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M410 164l5 5 5-5z" fill="#ff7f99"/>
+        <path d="M398 176q17 18 34 0z" fill="#a8233b"/>
+        <path d="M402 177l3 8 3-7M422 177l3 7 3-8" fill="#fff" stroke-width="2"/>
+        <path d="M368 164h-34M370 172l-32 8M462 164h34M460 172l32 8" stroke-width="2"/>
+      </g>
+      <!-- action marks -->
+      <g fill="#ffc83a" stroke="#0e2131" stroke-width="3">
+        <path d="M300 40l12 26 28 2-22 18 8 28-26-16-26 16 8-28-22-18 28-2z"/>
+        <path d="M120 62l7 14 15 1-12 10 4 15-14-9-14 9 4-15-12-10 15-1z"/>
+        <path d="M500 220l7 14 15 1-12 10 4 15-14-9-14 9 4-15-12-10 15-1z"/>
+      </g>
+      <g font-family="Fredoka,sans-serif" font-weight="700" stroke="#0e2131" stroke-width="2" paint-order="stroke">
+        <text x="270" y="250" font-size="40" fill="#ff5470" transform="rotate(-8 300 240)">POW!</text>
+        <text x="40" y="230" font-size="30" fill="#fff">WOOF!</text>
+        <text x="478" y="160" font-size="30" fill="#fff">HISS!</text>
+      </g>
+    </g>
+  </svg>
+  <span class="cap">Who's winning? Nobody knows.</span>
+</section>
+
+<style>
+.searchwrap{padding:22px max(4vw,16px) 6px;display:grid;justify-items:center;gap:10px}
+.sbar{position:relative;width:min(720px,100%)}
+.sform{display:flex;align-items:center;gap:8px;background:var(--panel);border:3px solid var(--duck);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px #0002}
+.sform svg{width:30px;height:30px;flex:none}
+.sform input{flex:1;border:0;background:transparent;font-size:18px;padding:8px 4px;outline:none}
+.sform .go{flex:none}
+.brand{font-weight:700;font-size:clamp(24px,4vw,34px);display:flex;align-items:center;gap:8px}
+.brand span:nth-child(1){color:var(--duck)}.brand span:nth-child(2){color:var(--teal)}
+.sugg{position:absolute;left:12px;right:12px;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:5;box-shadow:0 10px 24px #0003}
+.sugg button,.sugg a{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;min-height:44px;align-items:center;color:inherit;text-decoration:none}
+.sugg button:hover,.sugg button.on,.sugg a:hover{background:var(--panel2)}
+a.tile,a.result{color:inherit;text-decoration:none}
+.sugg small{margin-left:auto;color:var(--mute)}
+.hist{width:min(720px,100%);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;font-size:15px}
+.chip.on{background:var(--duck);color:#1b1300;border-color:var(--duck)}
+.priv{width:min(720px,100%);font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section class="searchwrap" aria-label="Little Ducks search">
+  <div class="brand"><span>Little</span><span>Ducks</span> 🦆</div>
+  <div class="sbar">
+    <form class="sform" id="sform" autocomplete="off" role="search">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="22" cy="27" rx="12" ry="8" fill="#ffc83a"/><circle cx="16" cy="16" r="8" fill="#ffc83a"/><path d="M7 16l-6 2 6 2z" fill="#ff8a1f"/><circle cx="15" cy="14" r="1.8" fill="#0e2131"/></svg>
+      <input id="q" type="search" placeholder="Search Little Ducks…" aria-label="Search Little Ducks">
+      <button class="btn go" type="submit">Search</button>
+    </form>
+    <div class="sugg" id="sugg" hidden></div>
+  </div>
+  <div class="hist" id="hist"></div>
+  <p class="priv">🔒 Every search is private: Little Ducks is built into this page, never talks to the internet, and forgets your searches when you close it.</p>
+</section>
+
+<style>
+.band{padding:18px max(4vw,16px) 8px}
+.band h2{font-size:26px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 10px}
+.tile{display:grid;justify-items:center;gap:6px;border:0;background:none;padding:6px;border-radius:18px;min-height:44px}
+.tile:hover{background:var(--panel)}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-weight:700;font-size:28px;color:#fff;box-shadow:0 5px 0 #0003,inset 0 -6px 0 #0002;transition:transform .15s}
+.tile:hover .ico{transform:translateY(-3px) rotate(-3deg)}
+.tile span{font-size:14px;text-align:center;line-height:1.15}
+footer{padding:26px max(4vw,16px) 40px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section class="band"><h2>Your apps</h2><div class="grid" id="appgrid"></div></section>
+<section class="band"><h2>Games arcade</h2><div class="grid" id="gamegrid"></div></section>
+<footer>Every app opens right here inside Little Ducks — nothing goes to Google or any other website. These are pretend versions made from scratch for fun, not the real apps and not made by those companies. All videos, songs, posts and pages are made up, and nothing you type leaves this page.</footer>
+
+<style>
+#win{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#win[hidden]{display:none}
+.wbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--app);color:#fff;box-shadow:0 2px 10px #0003}
+.wbar button{border:0;background:#0003;color:#fff;border-radius:999px;min-width:44px;min-height:44px;font-size:20px;font-weight:700}
+.wbar h2{font-size:21px;flex:1;text-shadow:0 1px 2px #0005;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wbody{flex:1;overflow:auto;padding:16px max(3vw,12px) 40px}
+.inner{max-width:1000px;margin:0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.list{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.poster{border:0;border-radius:14px;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:10px;text-align:left;color:#fff;font-weight:600;font-size:15px;box-shadow:0 6px 14px #0004;transition:transform .15s}
+.poster:hover{transform:scale(1.04)}
+.poster .em{font-size:52px;text-align:center;margin-top:18%}
+.thumb{border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;font-size:40px;flex:none}
+.vitem{display:flex;gap:12px;border:0;background:none;text-align:left;padding:6px;border-radius:14px;width:100%;align-items:flex-start}
+.vitem:hover{background:var(--panel)}
+.vitem .thumb{width:min(180px,40%)}
+.vitem b{display:block;font-weight:600}
+.vp{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;width:100%}
+.vp.vert{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+.vp canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:6px 10px;background:linear-gradient(transparent,#000c);color:#fff}
+.vbar button{border:0;background:none;color:#fff;min-width:40px;min-height:40px;font-size:18px}
+.vprog{flex:1;height:8px;background:#fff4;border-radius:4px;cursor:pointer;overflow:hidden}
+.vprog i{display:block;height:100%;width:0;background:var(--app)}
+.vtime{font-size:13px;white-space:nowrap}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 140px);max-width:820px;margin:0 auto}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--app);color:#fff;border-color:transparent}
+.compose{display:flex;gap:8px;padding-top:10px}
+.compose input,.field{flex:1;border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;font-size:16px;min-height:44px}
+textarea.field{border-radius:16px;width:100%;resize:vertical}
+.dots::after{content:'…';animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.game{display:grid;justify-items:center;gap:10px;max-width:520px;margin:0 auto}
+.game canvas{width:100%;border-radius:16px;background:#10273a;touch-action:none}
+.hud{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:18px}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.dpad button{min-height:52px;border-radius:14px;border:0;background:var(--panel2);font-size:22px}
+.hint{font-size:14px;color:var(--mute);margin:0;text-align:center}
+.like.on{color:var(--coral)}
+.pianowrap{overflow-x:auto;padding-bottom:6px}
+.piano{position:relative;display:flex;height:180px;min-width:560px;user-select:none;touch-action:none}
+.wk{flex:1;background:#fff;border:1px solid #889;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;color:#556;font-size:12px;padding-bottom:6px}
+.bk{position:absolute;width:5%;height:60%;background:#1a1a22;border-radius:0 0 6px 6px;z-index:2;color:#aab;font-size:11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.wk.down{background:#ffe79a}.bk.down{background:#ff5470}
+.seq{display:grid;grid-template-columns:64px repeat(16,minmax(18px,1fr));gap:4px;align-items:center;min-width:480px}
+.seq button.c{aspect-ratio:1;border:0;border-radius:6px;background:var(--panel2)}
+.seq button.c.on{background:var(--app)}.seq button.c.now{outline:2px solid var(--duck)}
+.nowbar{position:sticky;bottom:-40px;margin:16px -12px -40px;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ph{aspect-ratio:1;border:0;border-radius:6px;display:grid;place-items:center;font-size:44px;padding:0}
+.result{display:block;border:0;background:none;text-align:left;padding:10px 6px;width:100%;border-radius:12px}
+.result:hover{background:var(--panel)}
+.result .u{font-size:13px;color:var(--teal)}
+.result b{display:block;font-size:20px;color:light-dark(#1a4fd6,#8fb6ff);font-weight:600}
+.answer{background:var(--panel);border:2px solid var(--duck);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.answer .big{font-size:clamp(28px,6vw,44px);font-weight:700}
+article p{max-width:68ch}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto}
+.calc button{min-height:60px;border:0;border-radius:16px;background:var(--panel2);font-size:22px}
+.calc .eq{background:var(--duck);color:#1b1300}
+.screen{grid-column:1/-1;background:var(--panel);border-radius:16px;padding:12px;text-align:right;font-size:34px;overflow-x:auto;white-space:nowrap}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(360px,100%)}
+.holes button{aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(#3d2a1a 55%,#6b4a2b 56%);font-size:44px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(400px,100%)}
+.mem button{aspect-ratio:1;border:0;border-radius:14px;font-size:34px;background:var(--app);color:transparent}
+.mem button.up,.mem button.done{background:var(--panel);color:inherit}
+.mem button.done{opacity:.6}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,100%)}
+.ttt button{aspect-ratio:1;border:0;border-radius:14px;background:var(--panel);font-size:48px;font-weight:700}
+.snapcv{width:100%;max-width:340px;aspect-ratio:3/4;border-radius:18px;touch-action:none;display:block;margin:0 auto;background:#fff}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.swatches button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0004}
+.swatches button.on{box-shadow:0 0 0 3px var(--duck)}
+.loader{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;width:min(400px,90%)}
+.loader i{display:block;height:100%;width:0;background:var(--app);transition:width .2s}
+@media(max-width:600px){.vitem .thumb{width:44%}.msg{max-width:90%}}
+</style>
+<div id="win" hidden>
+  <div class="wbar"><button id="wback" aria-label="Back">←</button><h2 id="wtitle">App</h2><button id="whome" aria-label="Home">⌂</button></div>
+  <div id="wbody"></div>
+</div>
+
+<script>
+{
+/* ---------- tiny helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rand(a.length)];
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let s=(seed>>>0)||7;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmt=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function calc(src){
+  let s=String(src).replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/\s+/g,''),i=0;
+  const atom=()=>{if(s[i]==='('){i++;const v=add();if(s[i]!==')')throw 0;i++;return v}
+    if(s[i]==='-'){i++;return -atom()}if(s[i]==='+'){i++;return atom()}
+    const m=/^\d*\.?\d+/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};
+  const pow=()=>{const b=atom();if(s[i]==='^'){i++;return b**pow()}return b};
+  const mul=()=>{let v=pow();while('*/%'.includes(s[i])&&s[i]){const o=s[i++],r=pow();v=o==='*'?v*r:o==='/'?v/r:v%r}return v};
+  const add=()=>{let v=mul();while((s[i]==='+'||s[i]==='-')){const o=s[i++],r=mul();v=o==='+'?v+r:v-r}return v};
+  const v=add();if(i<s.length||!isFinite(v))throw 0;return Math.round(v*1e10)/1e10;
+}
+const isMath=q=>/^[\d\s+\-*/().%^x×÷]+$/.test(q)&&/\d/.test(q)&&/[+\-*/%^x×÷]/.test(q.replace(/^\s*-/,''));
+
+/* ---------- navigation stack ---------- */
+let cleanups=[];const stack=[];
+const onClose=f=>cleanups.push(f);
+const on=(t,e,f,o)=>{t.addEventListener(e,f,o);onClose(()=>t.removeEventListener(e,f,o))};
+const every=(f,ms)=>{const id=setInterval(f,ms);onClose(()=>clearInterval(id));return id};
+const later=(f,ms)=>{const id=setTimeout(f,ms);onClose(()=>clearTimeout(id));return id};
+function loop(f){let id,last=performance.now();const g=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;f(dt);id=requestAnimationFrame(g)};id=requestAnimationFrame(g);onClose(()=>cancelAnimationFrame(id))}
+function teardown(){cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];}
+function show(){const v=stack[stack.length-1];const w=$('#win');w.hidden=false;w.style.setProperty('--app',v.color);$('#wtitle').textContent=v.title;const b=$('#wbody');b.innerHTML='';b.scrollTop=0;document.body.style.overflow='hidden';try{v.render(b)}catch(e){b.innerHTML='<p>Oops, this app hiccuped. Press back and try again.</p>';console.error(e)}}
+function push(title,color,render){teardown();stack.push({title,color,render});show()}
+function back(){teardown();stack.pop();if(stack.length)show();else home()}
+function home(){teardown();stack.length=0;$('#win').hidden=true;$('#wbody').innerHTML='';document.body.style.overflow=''}
+$('#wback').onclick=back;$('#whome').onclick=home;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#win').hidden){back()}});
+
+/* ---------- sound engine (all synthesized, no files) ---------- */
+let AC=null,MG=null;
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.5;MG.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+const mtof=n=>440*2**((n-69)/12);
+function tone(f,t,d,type='square',v=.08){const a=ac();t=t||a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)}
+let NB=null;
+function noise(t,d,v,freq){const a=ac();if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+d+.05)}
+function kick(t){const a=ac();const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.3)}
+const DRUM={kick:t=>kick(t),snare:t=>{noise(t,.18,.35,1200);tone(190,t,.08,'triangle',.15)},hat:t=>noise(t,.05,.2,7000),clap:t=>{noise(t,.12,.3,1500);noise(t+.02,.1,.25,1500)}};
+const beep=(f,d=.1,type='square')=>{try{tone(f,0,d,type,.07)}catch(e){}};
+
+/* ---------- songs (generated from scratch) ---------- */
+const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],penta:[0,2,4,7,9],blues:[0,3,5,6,7,10]};
+function makeSong(t,artist,seed,bpm,scale,root,wave,mood){
+  const r=rng(hash(t)+seed),sc=SCALES[scale],prog=[[0,5,3,4],[0,3,4,4],[5,3,0,4],[0,4,5,3]][seed%4];
+  const phrase=[];for(let i=0;i<16;i++)phrase.push(r()<.7?sc[Math.floor(r()*sc.length)]+(r()<.25?12:0):null);
+  const phrase2=phrase.map(n=>n===null?(r()<.4?sc[Math.floor(r()*sc.length)]:null):(r()<.3?sc[Math.floor(r()*sc.length)]+12:n));
+  return {t,artist,bpm,root,wave,mood,prog:prog.map(d=>sc[d%sc.length]),mel:[...phrase,...phrase,...phrase2,...phrase],hue:hash(t)%360,em:pick(['🦆','🎧','🌙','🐶','🐱','🚀','🍕','🌧️'])};
+}
+const SONGS=[
+ makeSong('Quack Attack','The Puddle Jumpers',1,128,'major',60,'square','Hype'),
+ makeSong('Puddle Jump','The Puddle Jumpers',2,116,'penta',62,'triangle','Happy'),
+ makeSong('Moonlight Pond','Lily Pad',3,84,'minor',57,'sine','Chill'),
+ makeSong('Dog Park Disco','DJ Barkley',4,124,'major',65,'sawtooth','Hype'),
+ makeSong('Cat Nap Lofi','Whisker Beats',5,76,'penta',55,'sine','Chill'),
+ makeSong('Rocket Rider','Space Kid',6,140,'minor',62,'square','Hype'),
+ makeSong('Pizza Party','Cheesy Bros',7,110,'major',60,'triangle','Happy'),
+ makeSong('Rainy Window','Lily Pad',8,70,'minor',53,'sine','Chill'),
+ makeSong('Blue Feather Blues','Old Man Mallard',9,92,'blues',57,'triangle','Chill'),
+ makeSong('Snowball Fight','Frosty Five',10,132,'penta',64,'square','Happy')];
+const TOTAL=512;
+const Player={song:null,step:0,next:0,timer:null,playing:false,liked:new Set(),cb:null,onend:null,
+  play(song){ac();if(song&&song!==this.song){this.song=song;this.step=0}if(!this.song)return;this.playing=true;this.next=ac().currentTime+.06;clearInterval(this.timer);this.timer=setInterval(()=>this.tick(),25);this.cb&&this.cb()},
+  pause(){this.playing=false;clearInterval(this.timer);this.cb&&this.cb()},
+  tick(){const a=ac(),s=this.song,dt=60/s.bpm/4;while(this.next<a.currentTime+.12){this.sched(this.step,this.next,dt);this.next+=dt;this.step++;if(this.step>=TOTAL){this.pause();this.step=0;this.onend&&this.onend();return}}this.cb&&this.cb()},
+  sched(i,t,dt){const s=this.song,bar=Math.floor(i/16)%4,st=i%16,intro=i<64,
+    root=s.root+s.prog[bar];
+    if(!intro||i>=32){if(st%4===0)DRUM.kick(t);if(st===4||st===12)DRUM.snare(t);if(st%2===0)DRUM.hat(t)}
+    if(st%4===0)tone(mtof(root-24),t,dt*3.5,'triangle',.12);
+    if(st===0){[0,4,7].forEach(x=>tone(mtof(root+x),t,dt*15,'sine',.025))}
+    const n=s.mel[i%64];if(!intro&&n!==null)tone(mtof(s.root+n+12),t,dt*1.6,s.wave,.05);
+  }};
+
+/* ---------- canvas "video" maker ---------- */
+function videoPlayer(box,item,o={}){
+  const len=o.live?Infinity:(item.len||40);
+  box.insertAdjacentHTML('beforeend',`<div class="vp ${o.vertical?'vert':''}"><canvas></canvas><div class="vbar"><button class="vpl" aria-label="Play or pause">❚❚</button><div class="vprog"><i></i></div><span class="vtime"></span><button class="vfs" aria-label="Full screen">⛶</button></div></div>`);
+  const el=box.lastElementChild,cv=$('canvas',el),c=cv.getContext('2d');
+  const r=rng(hash(item.t||item.title)),hue=item.hue??Math.floor(r()*360),cast=item.em||['🦆','🐶','🐱'];
+  const sea=/one piece|pirate|ocean|sea|boat|shark/i.test((item.t||'')+(item.tags||''));
+  const space=/space|rocket|moon|star|alien/i.test((item.t||'')+(item.tags||''));
+  const actors=cast.map((e,k)=>({e,x:r(),y:.45+r()*.3,vx:(r()-.5)*.15,ph:r()*6,s:.18+r()*.1}));
+  const lines=item.lines||['Here we go!','Wow, look at that!','This is amazing!','What happens next?'];
+  let t=0,playing=true,W=0,H=0,dead=false;
+  const ro=new ResizeObserver(()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)});ro.observe(cv);
+  function draw(){
+    if(!W)return;
+    const g=c.createLinearGradient(0,0,0,H);
+    if(space){g.addColorStop(0,'#0b0a2a');g.addColorStop(1,'#2b1d5c')}else{g.addColorStop(0,`hsl(${hue},75%,62%)`);g.addColorStop(1,`hsl(${hue+40},80%,86%)`)}
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    if(space){c.fillStyle='#fff';for(let k=0;k<60;k++){const sx=(k*97.3+t*8*(k%3+1))%W,sy=(k*53.7)%H;c.fillRect(W-sx,sy,2,2)}}
+    else{c.fillStyle='#fff8';c.beginPath();c.arc(W*.82,H*.2,H*.09,0,7);c.fill()}
+    for(let L=0;L<2;L++){c.fillStyle=sea?`hsla(${200+L*10},80%,${40-L*10}%,.9)`:space?`hsl(260,40%,${25-L*8}%)`:`hsl(${hue+90},45%,${45-L*10}%)`;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8){const y=H*(.7+L*.1)+Math.sin((x/W)*6+t*(sea?2:.4)*(L+1))*H*(sea?.03:.05);c.lineTo(x,y)}c.lineTo(W,H);c.fill()}
+    actors.forEach((a,k)=>{a.x+=a.vx*(playing?1/60:0);if(a.x<.05||a.x>.95)a.vx*=-1;const by=Math.sin(t*3+a.ph)*H*.03;
+      c.font=`${H*a.s}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(a.e,a.x*W,a.y*H+by)});
+    if(t<2.5&&!o.vertical){c.fillStyle=`rgba(0,0,0,${.6*(1-t/2.5)})`;c.fillRect(0,0,W,H);c.fillStyle=`rgba(255,255,255,${1-t/2.5})`;c.font=`700 ${Math.max(16,H*.09)}px Fredoka,sans-serif`;c.fillText(item.t||item.title,W/2,H/2)}
+    const line=lines[Math.floor(t/4)%lines.length];c.font=`500 ${Math.max(13,H*.05)}px Fredoka,sans-serif`;const tw=c.measureText(line).width;
+    c.fillStyle='#000a';c.fillRect(W/2-tw/2-10,H*.84-H*.04,tw+20,H*.08+4);c.fillStyle='#fff';c.fillText(line,W/2,H*.84+2);
+    if(o.live){c.fillStyle='#e91916';c.fillRect(10,10,52,22);c.fillStyle='#fff';c.font='600 13px Fredoka';c.textAlign='left';c.fillText('● LIVE',14,22)}
+    if(!playing){c.fillStyle='#0006';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.font=`${H*.18}px serif`;c.textAlign='center';c.fillText(t>=len?'↻':'▶',W/2,H/2)}
+  }
+  let raf;const frame=()=>{if(dead)return;if(playing){t+=1/60;if(t>=len){t=len;playing=false;o.onEnd&&o.onEnd()}}draw();
+    $('.vprog i',el).style.width=o.live?'100%':(t/len*100)+'%';$('.vtime',el).textContent=o.live?'LIVE':fmt(t)+' / '+fmt(len);$('.vpl',el).textContent=playing?'❚❚':'▶';raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame);
+  const toggle=()=>{if(t>=len)t=0;playing=!playing};
+  cv.onclick=toggle;$('.vpl',el).onclick=toggle;
+  $('.vprog',el).onclick=e=>{if(o.live)return;const b=e.currentTarget.getBoundingClientRect();t=(e.clientX-b.left)/b.width*len};
+  $('.vfs',el).onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}};
+  const destroy=()=>{dead=true;cancelAnimationFrame(raf);ro.disconnect()};onClose(destroy);
+  return {el,destroy,pause:()=>playing=false};
+}
+
+/* ---------- content (all made up) ---------- */
+const MOVIES=[
+ {t:'Duck Squad: Pond Patrol',em:['🦆','🦆','🚓'],g:'Comedy',y:2025,r:'PG',len:48,d:'Five ducks become the pond police and chase a sneaky raccoon who keeps stealing bread.',lines:['Quack! Freeze, raccoon!','Somebody took all the bread!','Squad, form a V!','Case closed. Snack time.']},
+ {t:'Dog vs Cat: The Big Fight',em:['🐶','💥','🐱'],g:'Action',y:2026,r:'PG',len:50,d:'Rex the dog and Mittens the cat both want the sunny spot on the couch. Only one can win.',lines:['That sunny spot is MINE.','Hiss! Not today, dog.','Round two!','Fine… we can share. Maybe.']},
+ {t:'Space Pancakes',em:['🥞','🚀','👨‍🚀'],g:'Sci-fi',y:2024,r:'G',len:44,d:'A chef launches a pancake into orbit and has to fly up to get it back before breakfast ends.',lines:['Houston, we have syrup.','Flip it into orbit!','Zero-gravity breakfast!','Landing on the plate…']},
+ {t:'The Last Dragon Egg',em:['🐉','🥚','🏰'],g:'Fantasy',y:2023,r:'PG',len:52,d:'A shy kid finds a glowing egg in the castle basement. What hatches changes everything.',lines:['Is it… warm?','It’s hatching!','A baby dragon!','Fly, little one!']},
+ {t:'Robo Pup',em:['🤖','🐶','⚡'],g:'Family',y:2025,r:'G',len:46,d:'An inventor builds a robot puppy that learns to fetch, bark and save the town from a blackout.',lines:['Beep. Woof.','Fetch mode: ON','Power restored!','Good robot.']},
+ {t:'Ninja Hamsters',em:['🐹','🥷','🌙'],g:'Action',y:2024,r:'PG',len:42,d:'Three hamsters train at night in a pet shop to become the quietest heroes in the city.',lines:['Silent paws…','Hi-yah!','The wheel is our dojo.','Vanish!']},
+ {t:'Ocean Quest',em:['🐙','🐠','🐢'],g:'Adventure',y:2026,r:'G',len:50,d:'An octopus and a turtle swim across the whole ocean to find a lost treasure map.',lines:['Eight arms, one mission.','Look, a shipwreck!','The map is real!','Home, sweet reef.']},
+ {t:'Pizza Moon Rescue',em:['🍕','👽','🌕'],g:'Comedy',y:2023,r:'G',len:40,d:'Aliens order pizza from Earth. The delivery kid has never driven a spaceship before.',lines:['One large, extra cheese… to the Moon?','Hold on to the box!','Tip: 1 moon rock.','Delivered!']},
+ {t:'Haunted Treehouse',em:['👻','🌳','🔦'],g:'Spooky',y:2025,r:'PG',len:46,d:'Strange lights glow in the old treehouse. Two friends sneak up there with a flashlight.',lines:['Did you hear that?','Boo!','It’s… a friendly ghost?','Sleepover at the treehouse!']},
+ {t:'Super Sloth',em:['🦥','⚡','🦸'],g:'Comedy',y:2026,r:'G',len:44,d:'The slowest animal in the jungle gets super speed — but only for ten seconds a day.',lines:['Wait for it…','ZOOM!','Ten seconds is plenty.','Nap time.']}];
+const ONEPIECE={t:'One Piece',em:['🏴‍☠️','👒','⛵','🍖'],tags:'pirate sea ocean',g:'Anime series',y:1999,r:'TV-PG',d:'The pirate adventure about Monkey D. Luffy, a boy whose body stretches like rubber, and his crew sailing the seas in search of the legendary treasure called the One Piece. (Fan tribute player — scenes here are made-up cartoons.)',
+  eps:['Setting sail','A crew of one','The rubber punch','Stormy seas','Meat for dinner','The treasure map','Island of giants','Pirate party','Ship in trouble','The crew grows','Battle on the waves','To the Grand Line'].map((n,i)=>({t:'One Piece – Episode '+(i+1),n,em:['🏴‍☠️','👒','🌊','⛵','🍖'].slice(0,3+(i%3)),tags:'pirate sea',len:40,lines:['Set sail!','I’m gonna be King of the Pirates!','Land ho!','Meat! I need meat!','Onward, crew!']}))};
+const SERIES=[ONEPIECE,
+ {t:'Duck Detectives',em:['🦆','🔍','🕵️'],g:'Mystery series',y:2025,r:'TV-G',d:'Two ducks solve mysteries around the pond, one quack at a time.',eps:[1,2,3,4,5,6].map(i=>({t:'Duck Detectives – Case '+i,em:['🦆','🔍'],len:36,lines:['A clue!','Who took the lily pad?','Elementary, my dear quack.']}))},
+ {t:'Pet Chefs',em:['🐶','👨‍🍳','🧁'],g:'Cooking show',y:2026,r:'TV-G',d:'Pets compete to bake the best treat. The judges are very hungry.',eps:[1,2,3,4,5].map(i=>({t:'Pet Chefs – Round '+i,em:['🐱','🧁','🐶'],len:36,lines:['Ovens on!','Is that a fish cake?','The winner is…']}))}];
+const VIDEOS=[
+ {t:'I Built a Pillow Fort for My Cat',ch:'Fluffy Builds',v:'1.2M',em:['🐱','🛋️','🏰'],len:38},
+ {t:'10 Duck Facts You Didn’t Know',ch:'Pond Science',v:'880K',em:['🦆','💧','🧠'],len:42,lines:['Fact 1: Duck feathers are waterproof.','Fact 2: Ducklings follow the first thing they see.','Fact 3: Ducks can sleep with one eye open.','Fact 4: A group of ducks on water is a raft.']},
+ {t:'Snake World Record Speedrun',ch:'Pixel Pro',v:'2.4M',em:['🐍','🍎','🏆'],len:36},
+ {t:'How to Draw a Dog in 60 Seconds',ch:'Doodle Daily',v:'640K',em:['✏️','🐶','🎨'],len:60,lines:['Start with a circle head.','Add floppy ears.','Big nose, happy eyes.','Done! Show me yours.']},
+ {t:'Rating Every Pizza Topping',ch:'Snack Judge',v:'3.1M',em:['🍕','🍍','🧀'],len:44,lines:['Cheese: 10/10.','Pineapple: …it’s a 7.','Mushrooms: 8.','Olives: the debate continues.']},
+ {t:'Dog vs Cat Tug of War',ch:'Pet Olympics',v:'5.6M',em:['🐶','🪢','🐱'],len:34},
+ {t:'Lofi Ducks to Study To',ch:'Lily Pad',v:'990K',em:['🦆','🌙','🎧'],len:90,lines:['Relax…','Focus…','You’ve got this.','Sip some water.']},
+ {t:'Volcano Science Experiment',ch:'Lab Kids',v:'1.7M',em:['🌋','🧪','💥'],len:40,lines:['Baking soda in…','Vinegar in…','ERUPTION!','Science is awesome.']},
+ {t:'Skateboard Hamster Tricks',ch:'Tiny Tricks',v:'720K',em:['🐹','🛹','✨'],len:30},
+ {t:'Cardboard Rocket Build',ch:'Space Kid',v:'430K',em:['🚀','📦','🌕'],len:44,tags:'space'},
+ {t:'Mystery Box Unboxing',ch:'Box Buddy',v:'1.1M',em:['📦','❓','🎁'],len:32},
+ {t:'Shark Week for Kids',ch:'Ocean Pals',v:'2.0M',em:['🦈','🌊','🐟'],len:40,tags:'ocean'}];
+const REALVIDS=[
+ {id:'wohsKTju0GU',t:'Top 20 Hottest Music Videos',cat:'Music'},
+ {id:'dToY4Ypd8D0',t:'100% Trending – Viral Songs Playlist',cat:'Music'},
+ {id:'AL9rlI_wDbQ',t:'Most Viewed Music Videos (Live Count)',cat:'Music'},
+ {id:'vt0i6nuqNEo',t:'The Weeknd, Madonna, Playboi Carti – Popular (Official Video)',cat:'Music'},
+ {id:'ZeWjWb6vWb8',t:'Yeh Ladka Hai Allah – Bollywood Classic',cat:'Music'},
+ {id:'qo2z2mXetoc',t:'30 Best PS5 Games of 2026',cat:'Gaming'},
+ {id:'n80WackVF0A',t:'10 New 2026 Games We’re Never Uninstalling',cat:'Gaming'},
+ {id:'ntZOeBXdt1s',t:'Top 10 Trending Gaming Videos (US)',cat:'Gaming'},
+ {id:'DeilQAM-x-M',t:'Clash Royale Black Friday Went Way Too Far',cat:'Gaming'},
+ {id:'O8ZXPnHc_0s',t:'Fortnite – Infinite Launch Trailer',cat:'Gaming'},
+ {id:'_50RMFFY1WE',t:'Top 5 Viral Gaming Videos',cat:'Gaming'},
+ {id:'7715082154824240406',src:'tiktok',url:'https://www.tiktok.com/@krayzgamess/video/7715082154824240406',t:'Viral Gaming Trends 2026',cat:'TikTok'},
+ {id:'y52qPEY6fVY',t:'20 Best Games of 2026 (First Half)',cat:'New Games'},
+ {id:'q58cYOdOlsk',t:'Top 25 Games of 2026 (Graphics Showcase)',cat:'New Games'},
+ {id:'AKueD2E2oUw',t:'Top 10 New Games of July 2026',cat:'New Games'},
+ {id:'_o9ZeCe4t3g',t:'Best New Space Sim (Free Mod)',cat:'New Games'},
+ {id:'pyPU7kZ4Ojk',t:'New Games 2026 Trailer (4K)',cat:'New Games'},
+ {id:'93OrAKj9x6k',t:'New Games 2026 Trailer #2',cat:'New Games'},
+ {id:'TgN45rHZLYk',t:'Sandcastle Release Trailer',cat:'New Games'},
+ {id:'KvvBXiOnzts',t:'Marvel’s Wolverine Update Trailer',cat:'New Games'},
+ {id:'__6_GDtn4O4',t:'Burn Nor Blaze Gameplay Reveal',cat:'New Games'},
+ {id:'DYEvt60wdOs',t:'DreamLeague S30: PARIVISION vs AURORA',cat:'Esports'},
+ {id:'q3eHZLSgopw',t:'DreamLeague S30: NAVI vs LIQUID',cat:'Esports'},
+ {id:'2sBJhTP__Ig',t:'DreamLeague S30: OG vs SPIRIT',cat:'Esports'},
+ {id:'Kt7bAs3ArJo',t:'Worlds 2026: TES vs IG',cat:'Esports'},
+ {id:'gyM3M7aGfJU',t:'Top 200 Peak Funny Moments',cat:'Funny'},
+ {id:'aQXOKmrKXik',t:'Funniest Moments in Gaming',cat:'Funny'},
+ {id:'LoFwDeHr4Mo',t:'Ranking Funniest Garry’s Mod Moments',cat:'Funny'},
+ {id:'A3U8YXejOzA',t:'GTA 6 Funny Physics Clip',cat:'Funny'},
+ {id:'FEWbB32SQgI',t:'100 Insane FPS Kills',cat:'FPS'},
+ {id:'a7xsfqaqj8k',t:'High-Speed Tactical FPS Combat',cat:'FPS'},
+ {id:'sRBbkPnwSlw',t:'Insane FPS Clips (Battlefield, Halo, OW2)',cat:'FPS'},
+ {id:'z1yeuvd7lvQ',t:'One-Chest Challenge #1',cat:'Challenges'},
+ {id:'MZEysTivurc',t:'One-Chest Challenge #2',cat:'Challenges'},
+ {id:'lIfGuL4_IhY',t:'One-Chest Challenge #3',cat:'Challenges'},
+ {id:'pLhnQT3rztE',t:'One-Gun Loadout #1',cat:'Challenges'},
+ {id:'W8ptelGLAa8',t:'One-Gun Loadout #2',cat:'Challenges'},
+ {id:'H_rh5keoOZ4',t:'One-Gun Loadout #3',cat:'Challenges'},
+ {id:'EMAz4nvUKME',t:'One-Material Build #1',cat:'Challenges'},
+ {id:'ZTdSOyx-8PA',t:'One-Material Build #2',cat:'Challenges'},
+ {id:'SJMcNMZ7_fM',t:'One-POI Drop / Hide-and-Seek #1',cat:'Challenges'},
+ {id:'_GDrbv_7WhY',t:'One-POI Drop / Hide-and-Seek #2',cat:'Challenges'},
+ {id:'QdyQmoUWIAA',t:'One-POI Drop / Hide-and-Seek #3',cat:'Challenges'},
+ {id:'wyd0zxwt1Xk',t:'One-HP Clutch #1',cat:'Challenges'},
+ {id:'DoeRAS3H4n8',t:'One-HP Clutch #2',cat:'Challenges'},
+ {id:'JJplDpt7qQY',t:'One-Color Loot #1',cat:'Challenges'},
+ {id:'lqlL_ob0t7Y',t:'One-Color Loot #2',cat:'Challenges'},
+ {id:'hvx6Kh_1dyY',t:'One-Color Loot #3',cat:'Challenges'},
+ {id:'P3faM9B8YHk',t:'One-Vehicle Escape #1',cat:'Challenges'},
+ {id:'IiVyTLHaJHk',t:'One-Vehicle Escape #2',cat:'Challenges'},
+ {id:'cfUDKUh_ZYY',t:'Trickshot / Sniper Only #1',cat:'Challenges'},
+ {id:'I1AhBM4OrKw',t:'Trickshot / Sniper Only #2',cat:'Challenges'},
+ {id:'NZGM_dnJADQ',t:'Trickshot / Sniper Only #3',cat:'Challenges'},
+ {id:'jNQXAC9IVRw',t:'Me at the zoo',cat:'Classics'},
+ {id:'QH2-TGUlwu4',t:'Nyan Cat',cat:'Classics'},
+ {id:'dMH0bHeiRNg',t:'Evolution of Dance',cat:'Classics'},
+ {id:'_OBlgSz8sSM',t:'Charlie bit my finger',cat:'Classics'},
+ {id:'txqiwrbYGrs',t:'David After Dentist',cat:'Classics'},
+ {id:'J---aiyznGQ',t:'Keyboard Cat',cat:'Classics'},
+ {id:'a1Y73sPHKxw',t:'Dramatic Chipmunk',cat:'Classics'},
+ {id:'dQw4w9WgXcQ',t:'Rick Astley – Never Gonna Give You Up',cat:'Classics'},
+ {id:'9bZkp7q19f0',t:'Gangnam Style',cat:'Classics'},
+ {id:'XqZsoesa55w',t:'Baby Shark',cat:'Classics'},
+ {id:'7705962421222919454',src:'tiktok',url:'https://www.tiktok.com/@bewitchingyt/video/7705962421222919454',t:'One-HP Clutch (TikTok)',cat:'TikTok'}];
+let NET=false;{const im=new Image();im.onload=()=>{NET=true;document.dispatchEvent(new Event('ytok'))};im.src='https://i.ytimg.com/vi/'+REALVIDS[0].id+'/default.jpg';}
+const ytWatch=v=>v.url||'https://www.youtube.com/watch?v='+v.id;const isTT=v=>v.src==='tiktok';
+function realList(el,items){el.innerHTML=items.map((v,i)=>`<div class="vitem" style="align-items:center"><button class="thumb rvp" data-i="${i}" style="width:min(180px,40%);border:0;background:${isTT(v)?'#111':'#e62117'} ${NET&&!isTT(v)?`url(https://i.ytimg.com/vi/${v.id}/mqdefault.jpg) center/cover`:''};color:#fff" aria-label="Play ${esc(v.t)}">${NET&&!isTT(v)?'':(isTT(v)?'♪':'▶')}</button><div><b>${esc(v.t)}</b><span class="mute tiny">${isTT(v)?'TikTok':'YouTube · '+v.cat}</span><br><a class="tiny" href="${ytWatch(v)}" target="_blank" rel="noopener">Watch on ${isTT(v)?'TikTok':'YouTube'} ↗</a></div></div>`).join('');
+  $$('.rvp',el).forEach(x=>x.onclick=()=>openReal(items[x.dataset.i]))}
+function openReal(v){const site=isTT(v)?'TikTok':'YouTube';push(v.t,isTT(v)?'#111111':'#e62117',b=>{
+  b.innerHTML=`<div class="inner"><div class="vp rframe ${isTT(v)?'vert':''}"></div><h3 style="margin:12px 0 6px;font-size:22px">${esc(v.t)}</h3><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${ytWatch(v)}" target="_blank" rel="noopener">Watch on ${site} ↗</a><h3 style="margin:16px 0 8px">More ${v.cat.toLowerCase()} videos</h3><div class="list more"></div></div>`;
+  const fr=$('.rframe',b);
+  if(NET)fr.innerHTML=`<iframe src="${isTT(v)?'https://www.tiktok.com/embed/v2/'+v.id:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0'}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+  else fr.innerHTML=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;background:linear-gradient(135deg,#e62117,#5a0008)"><div><div style="font-size:56px">▶</div><p style="max-width:44ch">${site} can’t play inside the page here — the place this page is published blocks it. Tap <b>Watch on ${site}</b>, or put this page on your own website and it will play right here.</p></div></div>`;
+  realList($('.more',b),REALVIDS.filter(x=>x.cat===v.cat&&x!==v));
+})}
+const STREAMS=[
+ {t:'DuckGamer42',sub:'Playing Snake — going for 50!',em:['🐍','🦆','🎮'],cat:'Games',view:1342},
+ {t:'PixelPaws',sub:'Flappy Duck marathon',em:['🐥','🌵','🎮'],cat:'Games',view:877},
+ {t:'ChefBot',sub:'Cooking pancakes live',em:['🥞','🍳','🤖'],cat:'Cooking',view:2210},
+ {t:'SpaceKid',sub:'Telescope night: looking at Saturn',em:['🪐','🔭','⭐'],cat:'Science',view:640,tags:'space'},
+ {t:'DoodleDan',sub:'Drawing your pets!',em:['🎨','🐶','🐱'],cat:'Art',view:519}];
+const CLIPS=[
+ {t:'When the cat hears the treat bag',u:'@whiskers',em:['🐱','💨','🍗'],tags:'',s:'Original sound – Whisker Beats'},
+ {t:'POV: you are a duck at the bread store',u:'@quackers',em:['🦆','🍞','🛒'],s:'Quack Attack – The Puddle Jumpers'},
+ {t:'Dog learns to skateboard 🛹',u:'@rexrolls',em:['🐶','🛹'],s:'Dog Park Disco – DJ Barkley'},
+ {t:'Making the world’s tallest pancake stack',u:'@chefbot',em:['🥞','🥞','🥞'],s:'Pizza Party – Cheesy Bros'},
+ {t:'Rocket launch in my backyard (cardboard)',u:'@spacekid',em:['🚀','🌕'],tags:'space',s:'Rocket Rider – Space Kid'},
+ {t:'Hamster obstacle course level 99',u:'@tinytricks',em:['🐹','🏁'],s:'Original sound'},
+ {t:'Rain sounds + sleepy frog',u:'@lilypad',em:['🐸','🌧️'],s:'Rainy Window – Lily Pad'},
+ {t:'Dance challenge but it’s penguins',u:'@frostyfive',em:['🐧','🐧','❄️'],s:'Snowball Fight – Frosty Five'}].map(c=>({...c,likes:1000+rand(90000)}));
+const JOKES=['Why did the duck cross the road? To prove it wasn’t chicken!','What do you call a sleeping dinosaur? A dino-snore!','Why don’t eggs tell jokes? They’d crack each other up.','What do you call a dog magician? A labracadabrador!','Why was the math book sad? It had too many problems.','What do cats eat for breakfast? Mice Krispies!','Why did the cookie go to the doctor? It felt crummy.','How does the moon cut his hair? Eclipse it!','What’s a duck’s favorite snack? Cheese and quackers!'];
+const PAGES=[
+ {t:'All About Ducks',kw:'duck ducks duckling bird pond quack feathers',em:'🦆',p:['Ducks are water birds that live on ponds, lakes and rivers all over the world. Their feathers are coated in a natural oil, so water rolls right off them.','Baby ducks are called ducklings. Soon after hatching they follow their mother everywhere, and they can swim within a day or two.','Ducks have webbed feet that work like paddles. Most ducks eat plants, seeds, bugs and small water creatures. Bread is actually not good for them — peas, corn and oats are better treats.']},
+ {t:'Why Do Dogs and Cats Fight?',kw:'dog cat fight fighting pets who would win',em:'🐶🐱',p:['Dogs and cats talk with their bodies in different ways. A dog wagging its tail is often happy, but a cat swishing its tail is often annoyed — so they can misunderstand each other.','Many dogs like to chase things that run, and cats often run when they feel scared. That chase can look like a fight.','Lots of dogs and cats become best friends, especially if they grow up together and meet slowly and calmly. And who would win? Usually the cat, because it climbs onto the fridge.']},
+ {t:'Dogs: Our Best Friends',kw:'dog dogs puppy puppies bark pet breeds',em:'🐶',p:['Dogs have lived alongside people for thousands of years. There are hundreds of breeds, from tiny Chihuahuas to giant Great Danes.','A dog’s nose is amazing: it can smell many thousands of times better than a person’s.','Dogs need walks, play, healthy food and lots of love. Puppies sleep a lot — up to 18 hours a day!']},
+ {t:'Cats: Tiny Tigers',kw:'cat cats kitten kittens meow purr pet',em:'🐱',p:['Cats are related to lions and tigers, and they still love to hunt, pounce and climb.','Cats purr when they are relaxed, and sometimes when they are trying to calm down.','A cat’s whiskers help it feel its way in the dark and tell whether it can fit through a gap.']},
+ {t:'The Solar System',kw:'space planets sun moon earth mars jupiter saturn solar system stars astronaut',em:'🪐',p:['Our solar system has the Sun in the middle and eight planets going around it: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.','Jupiter is the biggest planet — more than 1,000 Earths could fit inside it. Saturn has the most famous rings, made of ice and rock.','The Moon goes around Earth about once a month. Astronauts first walked on it in 1969.']},
+ {t:'Dinosaurs',kw:'dinosaur dinosaurs t-rex trex fossil jurassic extinct',em:'🦖',p:['Dinosaurs lived on Earth for about 165 million years and disappeared around 66 million years ago, most likely after a giant space rock hit the planet.','Tyrannosaurus rex had teeth as long as bananas. Some dinosaurs, like Argentinosaurus, were longer than three buses.','Birds are living relatives of dinosaurs — so in a way, ducks are tiny dinosaurs!']},
+ {t:'Sharks of the Ocean',kw:'shark sharks ocean sea fish great white whale shark',em:'🦈',p:['Sharks have been swimming in the oceans for over 400 million years — longer than trees have existed.','The whale shark is the biggest fish in the world, but it eats tiny plankton.','Sharks keep losing and regrowing teeth. Some grow thousands of teeth in their lifetime.']},
+ {t:'Volcanoes',kw:'volcano volcanoes lava magma eruption mountain',em:'🌋',p:['A volcano is an opening in the Earth where melted rock, called magma, can come out. When it reaches the surface it is called lava.','Some volcanoes erupt with big explosions, and others ooze lava slowly like a river.','You can make a pretend volcano at home with baking soda and vinegar — ask a grown-up to help.']},
+ {t:'Pizza',kw:'pizza food cheese pepperoni pineapple italy',em:'🍕',p:['Modern pizza comes from Naples, Italy. A classic Margherita has tomato, mozzarella and basil.','The most popular topping in many places is pepperoni.','Whether pineapple belongs on pizza is one of the great debates of our time.']},
+ {t:'Soccer Basics',kw:'soccer football sport ball goal team rules',em:'⚽',p:['Soccer is played by two teams of eleven players. The goal is to get the ball into the other team’s net.','Only the goalkeeper may use their hands, and only inside their own penalty area.','A match is two halves of 45 minutes. The World Cup happens every four years.']},
+ {t:'How to Draw a Duck',kw:'draw drawing duck art how to sketch',em:'✏️',p:['Draw a small circle for the head and a big oval for the body, touching each other.','Add a flat beak on the front of the head and a dot for the eye.','Draw a wing shape on the body, a little tail point at the back, and two webbed feet. Color it yellow!']},
+ {t:'Rainbows',kw:'rainbow rainbows color colours light rain weather',em:'🌈',p:['A rainbow appears when sunlight shines through raindrops. Each drop bends the light and splits it into colors.','The colors always go in the same order: red, orange, yellow, green, blue, indigo, violet.','To see one, stand with the Sun behind you and rain in front of you.']},
+ {t:'Robots',kw:'robot robots ai machine computer coding technology',em:'🤖',p:['A robot is a machine that can sense the world, decide what to do and then move.','Robots build cars, explore Mars, vacuum floors and even help doctors.','Many robots are programmed with code — step-by-step instructions written by people.']},
+ {t:'Little Ducks Privacy',kw:'privacy private history search safe little ducks help about',em:'🔒',p:['Little Ducks is a search engine built entirely inside this page. It does not send your searches to Google or anyone else — it only searches the apps, games, videos, songs and pages made for this site.','Your recent searches only live in this open page. Press Clear to forget them right away, and they are erased automatically when you close or reload.','Nothing is stored in cookies or browser storage.']}];
+const EMO={dog:'🐶',cat:'🐱',duck:'🦆',car:'🚗',cars:'🚗',horse:'🐴',fish:'🐟',bird:'🐦',tree:'🌳',sun:'☀️',rain:'🌧️',snow:'❄️',ice:'🧊',fire:'🔥',water:'💧',apple:'🍎',banana:'🍌',cake:'🎂',cookie:'🍪',candy:'🍬',ice_cream:'🍦',burger:'🍔',taco:'🌮',school:'🏫',book:'📚',music:'🎵',phone:'📱',computer:'💻',game:'🎮',games:'🎮',ball:'⚽',basketball:'🏀',football:'🏈',baseball:'⚾',train:'🚆',plane:'✈️',boat:'⛵',rocket:'🚀',moon:'🌙',star:'⭐',heart:'❤️',money:'💰',king:'👑',queen:'👑',dragon:'🐉',unicorn:'🦄',monkey:'🐒',lion:'🦁',tiger:'🐯',bear:'🐻',panda:'🐼',frog:'🐸',snake:'🐍',spider:'🕷️',bee:'🐝',butterfly:'🦋',flower:'🌸',ghost:'👻',zombie:'🧟',ninja:'🥷',pirate:'🏴‍☠️',robot:'🤖',alien:'👽',mountain:'⛰️',beach:'🏖️',island:'🏝️',house:'🏠',castle:'🏰',sword:'🗡️',shield:'🛡️',clock:'🕒',egg:'🥚',chicken:'🐔',cow:'🐮',pig:'🐷',sheep:'🐑',rabbit:'🐰',bunny:'🐰',turtle:'🐢',octopus:'🐙',whale:'🐳',dolphin:'🐬',penguin:'🐧',owl:'🦉',hamster:'🐹',mouse:'🐭',pizza:'🍕',shark:'🦈'};
+
+/* ---------- apps ---------- */
+const APPS=[];
+const app=(id,name,color,glyph,desc,kw,render)=>APPS.push({id,name,color,glyph,desc,kw,render});
+const openApp=(id,arg)=>{const a=APPS.find(x=>x.id===id);push('🦆 '+a.name,a.color,b=>a.render(b,arg))};
+
+/* --- YouTube --- */
+function openVideo(v,color='#e62117'){push(v.t,color,b=>{
+  const box=document.createElement('div');box.className='inner';b.append(box);
+  videoPlayer(box,v,{});
+  let liked=false,subs=false,likes=1000+hash(v.t)%50000;const comments=[{u:'@duckfan',c:'This is the best video ever 🦆'},{u:'@rexrolls',c:'Watched it 3 times already'}];
+  box.insertAdjacentHTML('beforeend',`<h3 style="margin:12px 0 6px;font-size:22px">${esc(v.t)}</h3>
+   <div class="row" style="flex-wrap:wrap"><b>${esc(v.ch)}</b><span class="mute tiny">${v.v} views</span><button class="btn sm sub">Subscribe</button><button class="btn alt sm lk">👍 <span>${likes.toLocaleString()}</span></button></div>
+   <div class="card" style="margin-top:12px"><b>Comments</b><form class="compose cf"><input placeholder="Add a comment…" aria-label="Add a comment"><button class="btn sm">Post</button></form><div class="list cl" style="margin-top:10px"></div></div>
+   <h3 style="margin:16px 0 8px">Up next</h3><div class="list nx"></div>`);
+  const drawC=()=>$('.cl',box).innerHTML=comments.map(x=>`<div><b>${esc(x.u)}</b> ${esc(x.c)}</div>`).join('');drawC();
+  $('.cf',box).onsubmit=e=>{e.preventDefault();const i=$('input',e.target);if(i.value.trim()){comments.unshift({u:'@you',c:i.value.trim()});i.value='';drawC()}};
+  $('.lk',box).onclick=e=>{liked=!liked;e.currentTarget.classList.toggle('like',true);e.currentTarget.classList.toggle('on',liked);$('span',e.currentTarget).textContent=(likes+(liked?1:0)).toLocaleString()};
+  $('.sub',box).onclick=e=>{subs=!subs;e.currentTarget.textContent=subs?'Subscribed ✓':'Subscribe';e.currentTarget.classList.toggle('alt',subs)};
+  vlist($('.nx',box),VIDEOS.filter(x=>x!==v).slice(0,5),color);
+})}
+function vlist(el,items,color){el.innerHTML=items.map((v,i)=>`<button class="vitem" data-i="${i}"><div class="thumb" style="background:hsl(${hash(v.t)%360},70%,60%)">${v.em.slice(0,2).join('')}</div><div><b>${esc(v.t)}</b><span class="mute tiny">${esc(v.ch)} · ${v.v} views · ${fmt(v.len)}</span></div></button>`).join('');
+  $$('.vitem',el).forEach(x=>x.onclick=()=>openVideo(items[x.dataset.i],color))}
+app('youtube','YouTube','#e62117','▶','Watch made-up videos about pets, science, pizza and more.','video videos watch youtube yt clips',b=>{
+  b.innerHTML=`<div class="inner"><form class="compose ys" style="padding:0 0 12px"><input placeholder="Search videos" aria-label="Search videos"><button class="btn sm">🔍</button></form><h3>Real YouTube</h3><div class="tabs rt" style="margin-top:8px"><button class="chip on" data-c="Music">🎵 Music</button><button class="chip" data-c="Gaming">🎮 Gaming</button><button class="chip" data-c="New Games">🆕 New Games</button><button class="chip" data-c="Esports">🏆 Esports</button><button class="chip" data-c="Funny">😂 Funny</button><button class="chip" data-c="FPS">🔫 FPS</button><button class="chip" data-c="Challenges">🎯 Challenges</button><button class="chip" data-c="Classics">⭐ Classics</button></div><div class="list rv"></div><h3 style="margin:16px 0 8px">Explore on YouTube</h3><div class="tabs"><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=lego+in+real+life" target="_blank" rel="noopener">🔎 LEGO in real life</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=giant+science+experiments" target="_blank" rel="noopener">🔎 Giant science experiments</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=amazing+animal+videos" target="_blank" rel="noopener">🔎 Amazing animal videos</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=crazy+minecraft+builds" target="_blank" rel="noopener">🔎 Crazy Minecraft builds</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=amazing+magic+tricks" target="_blank" rel="noopener">🔎 Amazing magic tricks</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=impossible+challenges" target="_blank" rel="noopener">🔎 Impossible challenges</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=funny+fails" target="_blank" rel="noopener">🔎 Funny fails</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=cool+inventions" target="_blank" rel="noopener">🔎 Cool inventions</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=amazing+roller+coasters" target="_blank" rel="noopener">🔎 Amazing roller coasters</a><a class="chip" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=worlds+biggest+things" target="_blank" rel="noopener">🔎 World’s biggest things</a></div><h3 style="margin:18px 0 8px">Little Ducks videos</h3><div class="tabs ct">${['All','Pets','Science','Food','Games'].map((t,i)=>`<button class="chip ${i?'':'on'}">${t}</button>`).join('')}</div><div class="list vl"></div></div>`;
+  const cat={Pets:/cat|dog|hamster|duck|shark/i,Science:/volcano|rocket|fact|shark|science/i,Food:/pizza|pancake/i,Games:/snake|speedrun|box/i};
+  const show=(f)=>vlist($('.vl',b),VIDEOS.filter(f),'#e62117');show(()=>true);
+  let rc='Music',rq='';const rshow=()=>realList($('.rv',b),REALVIDS.filter(v=>v.cat===rc&&v.t.toLowerCase().includes(rq)));rshow();on(document,'ytok',rshow);
+  $$('.rt .chip',b).forEach(c=>c.onclick=()=>{rc=c.dataset.c;$$('.rt .chip',b).forEach(x=>x.classList.toggle('on',x===c));rshow()});
+  $$('.ct .chip',b).forEach(c=>c.onclick=()=>{$$('.ct .chip',b).forEach(x=>x.classList.remove('on'));c.classList.add('on');const t=c.textContent;show(v=>t==='All'||cat[t].test(v.t+v.ch))});
+  $('.ys',b).onsubmit=e=>{e.preventDefault();const q=$('input',e.target).value.toLowerCase();rq=q;rshow();show(v=>(v.t+' '+v.ch).toLowerCase().includes(q))};
+});
+
+/* --- Twitch --- */
+const CHATNAMES=['quackmaster','pixelpaws','ducky_dan','zoomzoom','luna_cat','rexrolls','gg_gamer','spacekid','snackattack','frogfan'];
+const CHATLINES=['LOL','that was so close!','GG','hi chat 👋','first time here!','🦆🦆🦆','POG','lets goooo','can you say hi to me?','what game is next?','haha','nice one','🔥🔥','how long have you been live?','W stream'];
+function openStream(s){push(s.t+' · LIVE','#9146ff',b=>{
+  b.innerHTML='<div class="inner" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))"><div class="pv"></div><div class="card" style="display:flex;flex-direction:column;height:min(70vh,460px)"><b>Stream chat</b><div class="msgs" style="font-size:15px;gap:4px"></div><form class="compose"><input placeholder="Send a message" aria-label="Chat message"><button class="btn sm">Chat</button></form></div></div>';
+  const pv=$('.pv',b);videoPlayer(pv,{t:s.t,em:s.em,tags:s.tags,lines:[s.sub,'Thanks for the follow!','Chat, what should I do next?','Almost there…']},{live:true});
+  let viewers=s.view,fol=false;pv.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:wrap"><h3>${esc(s.t)}</h3><span class="mute">${esc(s.sub)}</span><span class="mute tiny vw">👤 ${viewers}</span><button class="btn sm fl" style="background:#9146ff;color:#fff">♥ Follow</button></div>`);
+  $('.fl',pv).onclick=e=>{fol=!fol;e.target.textContent=fol?'♥ Following':'♥ Follow'};
+  const box=$('.msgs',b);const add=(u,m,me)=>{const d=document.createElement('div');d.innerHTML=`<b style="color:hsl(${hash(u)%360},70%,55%)">${esc(u)}</b>: ${esc(m)}`;if(me)d.style.background='var(--panel2)';box.append(d);while(box.children.length>80)box.firstChild.remove();box.scrollTop=box.scrollHeight};
+  add('StreamBot','Welcome to the stream! Be kind 💜');
+  const tick=()=>{add(pick(CHATNAMES),pick(CHATLINES));viewers+=rand(7)-3;const vw=$('.vw',pv);if(vw)vw.textContent='👤 '+viewers;later(tick,700+rand(1800))};later(tick,800);
+  $('form',b).onsubmit=e=>{e.preventDefault();const i=$('input',e.target),m=i.value.trim();if(!m)return;add('you',m,true);i.value='';later(()=>add(s.t,`hey @you! thanks for chatting 💜`),1200);later(()=>add(pick(CHATNAMES),pick(['welcome @you!','@you hi!!','agree with @you','@you lol'])),2200)};
+})}
+app('twitch','Twitch','#9146ff','⌁','Watch pretend live streams and chat with the crowd.','live stream streams streaming twitch chat gaming',b=>{
+  b.innerHTML=`<div class="inner"><h3 style="margin-bottom:10px">Live channels</h3><div class="list">${STREAMS.map((s,i)=>`<button class="vitem" data-i="${i}"><div class="thumb" style="background:hsl(${hash(s.t)%360},65%,55%)">${s.em.slice(0,2).join('')}</div><div><b>${esc(s.t)} <span style="color:#e91916" class="tiny">● LIVE</span></b><span>${esc(s.sub)}</span><br><span class="mute tiny">${esc(s.cat)} · ${s.view.toLocaleString()} watching</span></div></button>`).join('')}</div></div>`;
+  $$('.vitem',b).forEach(x=>x.onclick=()=>openStream(STREAMS[x.dataset.i]));
+});
+
+/* --- TikTok --- */
+app('tiktok','TikTok','#111111','♪','Swipe through short made-up clips.','short clips videos tiktok swipe dance fyp',b=>{
+  let i=0,p=null;const liked=new Set();
+  b.innerHTML=`<div class="inner" style="display:flex;gap:12px;justify-content:center;align-items:center"><div class="tk" style="position:relative"></div><div style="display:grid;gap:10px"><button class="btn alt up" aria-label="Previous clip">▲</button><button class="btn alt lk" aria-label="Like">♥<br><small></small></button><button class="btn alt cm" aria-label="Comments">💬</button><button class="btn alt dn" aria-label="Next clip">▼</button></div></div><p class="hint" style="margin-top:8px">Swipe, scroll, or use ▲ ▼ and the arrow keys.</p><div class="inner" style="max-width:640px;margin-top:14px"><h3>Real TikTok</h3><div class="list rtt" style="margin-top:8px"></div></div><div class="card cmt" hidden style="max-width:520px;margin:10px auto"></div>`;
+  const tk=$('.tk',b);realList($('.rtt',b),REALVIDS.filter(isTT));
+  const render=()=>{p&&p.destroy();tk.innerHTML='';const c=CLIPS[i];p=videoPlayer(tk,{t:c.t,em:c.em,tags:c.tags,len:15,lines:[c.t,c.s]},{vertical:true,onEnd:()=>{}});
+    tk.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:12px;right:12px;bottom:56px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none"><b>${esc(c.u)}</b><div>${esc(c.t)}</div><div class="tiny">♫ ${esc(c.s)}</div></div>`);
+    $('.lk small',b).textContent=(c.likes+(liked.has(i)?1:0)).toLocaleString();$('.lk',b).classList.toggle('like',true);$('.lk',b).classList.toggle('on',liked.has(i));$('.cmt',b).hidden=true};
+  const go=d=>{i=(i+d+CLIPS.length)%CLIPS.length;render()};render();
+  $('.up',b).onclick=()=>go(-1);$('.dn',b).onclick=()=>go(1);
+  $('.lk',b).onclick=()=>{liked.has(i)?liked.delete(i):liked.add(i);render()};
+  $('.cm',b).onclick=()=>{const c=$('.cmt',b);c.hidden=!c.hidden;c.innerHTML='<b>Comments</b><div>@quackers: 😂😂</div><div>@luna_cat: how is this real</div><div>@ducky_dan: replaying forever</div>'};
+  on(window,'keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();go(1)}if(e.key==='ArrowUp'){e.preventDefault();go(-1)}});
+  let sy=null,wl=0;tk.addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});tk.addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;if(Math.abs(d)>50)go(d<0?1:-1);sy=null});
+  tk.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-wl<600)return;wl=n;go(e.deltaY>0?1:-1)},{passive:false});
+});
+
+/* --- Netflix / Disney / Stremio shared streaming --- */
+const posterHTML=(m,i,kind)=>`<button class="poster" data-k="${kind}" data-i="${i}" style="background:linear-gradient(160deg,hsl(${hash(m.t)%360},70%,45%),hsl(${(hash(m.t)+60)%360},70%,22%))"><span class="tiny">${esc(m.g)}</span><span class="em">${m.em.slice(0,2).join('')}</span><span>${esc(m.t)}</span></button>`;
+function openTitle(m,color){push(m.t,color,b=>{
+  b.innerHTML='<div class="inner"><div class="pv"></div></div>';const box=$('.inner',b);
+  if(m.eps){box.insertAdjacentHTML('afterbegin',`<div class="card" style="background:linear-gradient(135deg,${color},#000);color:#fff;border:0;margin-bottom:12px"><div style="font-size:60px">${m.em.join('')}</div><h3 style="font-size:32px">${esc(m.t)}</h3><p>${esc(m.y)} · ${esc(m.r)} · ${esc(m.g)} · ${m.eps.length} episodes</p><p>${esc(m.d)}</p></div><h3>Episodes</h3><div class="list eps" style="margin-top:8px"></div>`);
+    $('.eps',box).innerHTML=m.eps.map((e,i)=>`<button class="vitem" data-i="${i}"><div class="thumb" style="width:120px;background:hsl(${200+i*7},70%,45%)">${e.em.slice(0,2).join('')}</div><div><b>${i+1}. ${esc(e.n||e.t)}</b><span class="mute tiny">${fmt(e.len)}</span></div></button>`).join('');
+    $$('.eps .vitem',box).forEach(x=>x.onclick=()=>openTitle({...m.eps[x.dataset.i],g:m.g,y:m.y,r:m.r,d:m.d,ep:true},color));return}
+  const p=videoPlayer($('.pv',box),m,{});
+  box.insertAdjacentHTML('beforeend',`<h3 style="margin:14px 0 4px;font-size:28px">${esc(m.t)}</h3><p class="mute">${m.y?esc(m.y)+' · ':''}${m.r?esc(m.r)+' · ':''}${esc(m.g||'')} · ${fmt(m.len)}</p>${m.ep?'':`<p>${esc(m.d)}</p>`}<button class="btn ml">＋ My List</button>`);
+  const ml=$('.ml',box),upd=()=>ml.textContent=MYLIST.has(m.t)?'✓ In My List':'＋ My List';upd();ml.onclick=()=>{MYLIST.has(m.t)?MYLIST.delete(m.t):MYLIST.add(m.t);upd()};
+})}
+const MYLIST=new Set();
+function streamApp(b,{color,tabs,start,name}){
+  b.innerHTML=`<div class="inner"><div class="tabs">${tabs.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('')}</div><div class="pane"></div></div>`;
+  const pane=$('.pane',b);
+  const bind=()=>$$('.poster',pane).forEach(x=>x.onclick=()=>{const k=x.dataset.k,i=+x.dataset.i;openTitle(k==='m'?MOVIES[i]:SERIES[i],color)});
+  const view=t=>{$$('.tabs .chip',b).forEach(c=>c.classList.toggle('on',c.dataset.t===t));
+    if(t==='Movies'){const f=MOVIES[hash(name)%MOVIES.length];pane.innerHTML=`<div class="card" style="background:linear-gradient(120deg,#000,${color});color:#fff;border:0;margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:70px">${f.em.join('')}</div><div style="flex:1;min-width:200px"><span class="tiny">FEATURED</span><h3 style="font-size:30px">${esc(f.t)}</h3><p>${esc(f.d)}</p><button class="btn feat">▶ Play</button></div></div><div class="cards">${MOVIES.map((m,i)=>posterHTML(m,i,'m')).join('')}</div>`;$('.feat',pane).onclick=()=>openTitle(f,color);bind()}
+    if(t==='One Piece'){pane.innerHTML=`<div class="cards">${posterHTML(ONEPIECE,0,'s')}</div>`;bind();openTitle(ONEPIECE,color)}
+    if(t==='Series'){pane.innerHTML=`<div class="cards">${SERIES.map((m,i)=>posterHTML(m,i,'s')).join('')}</div>`;bind()}
+    if(t==='Discover'){pane.innerHTML=`<h3>Movies</h3><div class="cards" style="margin:8px 0 16px">${MOVIES.map((m,i)=>posterHTML(m,i,'m')).join('')}</div><h3>Series</h3><div class="cards" style="margin-top:8px">${SERIES.map((m,i)=>posterHTML(m,i,'s')).join('')}</div>`;bind()}
+    if(t==='My List'||t==='Library'){const ms=MOVIES.map((m,i)=>[m,i]).filter(([m])=>MYLIST.has(m.t));pane.innerHTML=ms.length?`<div class="cards">${ms.map(([m,i])=>posterHTML(m,i,'m')).join('')}</div>`:'<p class="mute">Nothing here yet. Open a movie and press “＋ My List”.</p>';bind()}
+    if(t==='Games'){gameGrid(pane,color)}
+  };
+  $$('.tabs .chip',b).forEach(c=>c.onclick=()=>view(c.dataset.t));view(start||tabs[0]);
+}
+app('netflix','Netflix','#b20710','N','Movies and One Piece — that’s the whole menu.','movies movie netflix watch film one piece anime',(b,a)=>streamApp(b,{name:'netflix',color:'#b20710',tabs:['Movies','One Piece','My List'],start:a}));
+app('disney','Disney','#113ccf','D','Movies, One Piece, and a games corner.','disney movies movie one piece games plus',(b,a)=>streamApp(b,{name:'disney',color:'#113ccf',tabs:['Movies','One Piece','Games','My List'],start:a}));
+app('stremio','Stremio','#7b5bf5','◆','A streaming hub with movies, series and your library.','stremio streamio stream movies series library',b=>streamApp(b,{name:'stremio',color:'#7b5bf5',tabs:['Discover','Series','Library']}));
+
+/* --- chat bots --- */
+const HEROES=['a brave duck','a sleepy dragon','a robot puppy','a ninja hamster','a tiny astronaut','a cat who could talk'],PLACES=['on the Moon','in a candy forest','under the ocean','inside a video game','at a haunted treehouse','on a pirate ship'],PROBS=['lost its favorite hat','had to win a pancake contest','needed to find a hidden treasure','was chased by a grumpy cloud','wanted to learn to fly'],ENDS=['and everyone had pizza to celebrate.','and made a new best friend along the way.','and the hat was on its head the whole time.','and it was the best day ever.'];
+function botReply(text,name){
+  const q=text.toLowerCase().trim().replace(/[?!.]+$/,'');
+  const mq=q.replace(/^(what is|what's|whats|calculate|solve)\s+/,'');
+  if(isMath(mq)){try{return `${mq} = ${calc(mq)}`}catch(e){return 'That math looks tricky — can you write it like 12 * 7?'}}
+  if(/^(hi|hello|hey|yo|sup|hiya|howdy)\b/.test(q))return pick([`Hi there! I’m ${name}. What would you like to talk about?`,`Hey! 👋 Ask me a question, a math problem, or for a joke or story.`]);
+  if(/how are you/.test(q))return 'I’m doing great, thanks for asking! How are you?';
+  if(/your name|who are you|what are you/.test(q))return `I’m ${name} — the offline mini version that lives inside this Apps page. I was built from scratch, so I’m small, but I try my best!`;
+  if(/what can you do|help/.test(q))return 'I can: tell jokes 😂, do math (try 25*4), write a short story, make a little poem, tell the time, and share facts about ducks, dogs, cats, space, dinosaurs, sharks, volcanoes and more.';
+  if(/joke|funny|laugh/.test(q))return pick(JOKES);
+  if(/story/.test(q)){const about=q.replace(/.*story( about)?/,'').trim();return `Once upon a time, ${about?'there was '+about:pick(HEROES)} ${pick(PLACES)}. One day it ${pick(PROBS)}. It tried and tried, ${pick(ENDS)} The end! 📖`}
+  if(/poem|rhyme/.test(q)){const w=q.replace(/.*(poem|rhyme)( about)?/,'').trim()||'ducks';return `A little poem about ${w}:\n\nOh ${w}, oh ${w}, you’re really the best,\nYou shine in the morning and glow in the west.\nThe ducks on the pond all quack out your name,\nAnd life without ${w} would not be the same. 🦆`}
+  if(/\btime\b/.test(q))return 'It’s '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' right now.';
+  if(/date|what day|today/.test(q))return 'Today is '+new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.';
+  if(/thank/.test(q))return 'You’re welcome! 😊';
+  if(/bored|game|play/.test(q))return 'Try the Games app! Snake, Flappy Duck, Pong, Memory, Tic-Tac-Toe, Whack-a-Mole and Rock Paper Scissors are all ready to play.';
+  if(/(dog|cat).*(fight|win)|(fight|win).*(dog|cat)/.test(q))return 'The dog and cat on the cover have been fighting forever. My guess: the cat wins by jumping onto the fridge. 🐱';
+  if(/^(bye|goodbye|see you)/.test(q))return 'Bye! Come back anytime. 🦆';
+  const hits=searchIndex(q).filter(r=>r.e.type==='Page');
+  if(hits.length){const p=hits[0].e.page;return `${p.em} ${p.t}: ${p.p[0]} ${p.p[1]||''}`}
+  const other=searchIndex(q)[0];if(other)return `I found something on Little Ducks: “${other.e.title}” (${other.e.type}). ${other.e.snip}`;
+  return pick([`Hmm, I don’t know much about “${text}” yet — I’m a small offline helper. Try asking me for a joke, a story, some math, or facts about animals and space!`,`Good question! I’m still a tiny bot and “${text}” isn’t in my brain yet. Want a joke instead?`]);
+}
+const CHATS={};
+function chatApp(b,name,color,intro){
+  const log=CHATS[name]||(CHATS[name]=[{me:false,t:intro}]);
+  b.innerHTML=`<div class="chat"><p class="tiny mute" style="text-align:center;margin:0 0 6px">Pretend offline ${esc(name)} made from scratch — simple answers, no internet.</p><div class="msgs"></div><div class="tabs" style="margin:8px 0 0">${['Tell me a joke','Write a story about a duck','What is 12*8','Facts about space'].map(s=>`<button class="chip">${s}</button>`).join('')}</div><form class="compose"><input placeholder="Message ${esc(name)}…" aria-label="Message"><button class="btn" style="background:${color};color:#fff">Send</button></form></div>`;
+  const box=$('.msgs',b);const draw=()=>{box.innerHTML=log.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.t)}</div>`).join('');box.scrollTop=box.scrollHeight};draw();
+  const send=t=>{if(!t.trim())return;log.push({me:true,t});draw();box.insertAdjacentHTML('beforeend','<div class="msg dots">Thinking</div>');box.scrollTop=box.scrollHeight;later(()=>{log.push({me:false,t:botReply(t,name)});draw()},500+rand(600))};
+  $('form',b).onsubmit=e=>{e.preventDefault();const i=$('input',e.target);send(i.value);i.value=''};
+  $$('.chip',b).forEach(c=>c.onclick=()=>send(c.textContent));
+}
+app('claude','Claude','#c96442','✳','A friendly pretend helper you can chat with.','claude ai chat assistant ask bot',b=>chatApp(b,'Claude','#c96442','Hi! I’m a pretend mini Claude living in this page. Ask me anything — jokes, math, stories, or facts!'));
+app('chatgpt','ChatGPT','#10a37f','◎','Another pretend chat buddy.','chatgpt gpt ai chat bot ask',b=>chatApp(b,'ChatGPT','#10a37f','Hello! I’m a pretend mini ChatGPT made just for this page. What can I help you with?'));
+
+/* --- Facebook --- */
+const FB=[{u:'Grandma Duck',e:'👵',t:'Baked 40 cookies today. Who wants some? 🍪',likes:24,c:['Me!!','Save me one']},{u:'Rex the Dog',e:'🐶',t:'Chased my tail for 20 minutes. Still haven’t caught it. Will try again tomorrow.',likes:57,c:['Never give up Rex']},{u:'Duckville School',e:'🏫',t:'Reminder: Pajama Day is this Friday! 🛌',likes:112,c:[]},{u:'Mittens',e:'🐱',t:'Knocked a cup off the table. No regrets.',likes:88,c:['classic Mittens']}];
+app('facebook','Facebook','#1877f2','f','A pretend friends feed — post, like and comment.','facebook fb friends feed post social',b=>{
+  b.innerHTML=`<div class="inner" style="max-width:640px"><form class="card np" style="display:grid;gap:8px"><textarea class="field" rows="2" placeholder="What’s on your mind?" aria-label="New post"></textarea><button class="btn" style="background:#1877f2;color:#fff;justify-self:end">Post</button></form><div class="list feed" style="margin-top:12px"></div></div>`;
+  const draw=()=>{$('.feed',b).innerHTML=FB.map((p,i)=>`<div class="card"><div class="row"><span style="font-size:34px">${p.e}</span><div><b>${esc(p.u)}</b><div class="tiny mute">${p.when||'Today'}</div></div></div><p>${esc(p.t)}</p><div class="row"><button class="btn alt sm like ${p.me?'on':''}" data-i="${i}">👍 ${p.likes+(p.me?1:0)}</button><span class="mute tiny">${p.c.length} comments</span></div>${p.c.map(c=>`<div class="tiny" style="margin-top:6px">💬 ${esc(c)}</div>`).join('')}<form class="compose" data-i="${i}"><input placeholder="Write a comment…" aria-label="Comment"><button class="btn sm alt">↵</button></form></div>`).join('');
+    $$('.feed .like',b).forEach(x=>x.onclick=()=>{const p=FB[x.dataset.i];p.me=!p.me;draw()});
+    $$('.feed form',b).forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=$('input',f).value.trim();if(v){FB[f.dataset.i].c.push('You: '+v);draw()}})};draw();
+  $('.np',b).onsubmit=e=>{e.preventDefault();const t=$('textarea',b);if(t.value.trim()){FB.unshift({u:'You',e:'😎',t:t.value.trim(),likes:0,c:[],when:'Just now'});t.value='';draw();later(()=>{FB[0].c.push('Grandma Duck: So proud of you! ❤️');draw()},2500)}};
+});
+
+/* --- Kik --- */
+const KIK=[{n:'Duckie',e:'🦆',r:['Quack! 🦆','lol same','wanna play Snake later?','I just ate so many peas','QUACK QUACK']},{n:'Max the Dog',e:'🐶',r:['WOOF! Hi!!!','did someone say walk??','I love you','ball? BALL?']},{n:'Whiskers',e:'🐱',r:['…','I suppose you may talk to me.','I’m napping. Text later.','Bring snacks.']},{n:'Robo',e:'🤖',r:null}];
+const KIKLOG={};
+app('kik','Kik','#5dc21e','kik','Message your pretend friends.','kik messenger message text chat friends',b=>{
+  b.innerHTML=`<div class="inner" style="max-width:640px"><h3 style="margin-bottom:8px">Chats</h3><div class="list">${KIK.map((f,i)=>`<button class="vitem" data-i="${i}"><span style="font-size:40px">${f.e}</span><div><b>${esc(f.n)}</b><span class="mute tiny">${esc((KIKLOG[f.n]||[]).slice(-1)[0]?.t||'Tap to chat')}</span></div></button>`).join('')}</div></div>`;
+  $$('.vitem',b).forEach(x=>x.onclick=()=>{const f=KIK[x.dataset.i];push(f.e+' '+f.n,'#5dc21e',bb=>{
+    const log=KIKLOG[f.n]||(KIKLOG[f.n]=[{me:false,t:f.r?f.r[0]:'Beep boop. I am Robo. Ask me anything.'}]);
+    bb.innerHTML=`<div class="chat"><div class="msgs"></div><form class="compose"><input placeholder="Type a message" aria-label="Message"><button class="btn" style="background:#5dc21e;color:#fff">Send</button></form></div>`;
+    const box=$('.msgs',bb),draw=()=>{box.innerHTML=log.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.t)}</div>`).join('')+'';box.scrollTop=box.scrollHeight};draw();
+    $('form',bb).onsubmit=e=>{e.preventDefault();const i=$('input',e.target),t=i.value.trim();if(!t)return;log.push({me:true,t});i.value='';draw();box.insertAdjacentHTML('beforeend',`<div class="tiny mute">${esc(f.n)} is typing…</div>`);later(()=>{log.push({me:false,t:f.r?pick(f.r):botReply(t,'Robo')});draw()},900+rand(900))};
+  })});
+});
+
+/* --- Instagram --- */
+const IG=[...'🌅🐶🍕🦆🌈🐱🏖️🎂🚀🌸🐢🍦'].length?['🌅','🐶','🍕','🦆','🌈','🐱','🏖️','🎂','🚀','🌸','🐢','🍦'].map((e,i)=>({e,h:(i*47)%360,u:pick(['@quackers','@whiskers','@rexrolls','@lilypad','@spacekid']),c:pick(['Best day ever ✨','Look at this!!','Weekend vibes','Can’t stop smiling','New favorite thing']),likes:100+rand(5000),me:false})):[];
+app('instagram','Instagram','#d62976','◉','Share and like pretend photos.','instagram insta photos pictures stories post',b=>{
+  const grid=()=>{b.innerHTML=`<div class="inner" style="max-width:640px"><div class="row" style="overflow-x:auto;padding-bottom:8px">${['You','Duckie','Max','Mittens','Robo','Lily'].map((n,i)=>`<div style="text-align:center;flex:none"><div style="width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5)"><div style="width:100%;height:100%;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:28px">${['😎','🦆','🐶','🐱','🤖','🐸'][i]}</div></div><span class="tiny">${n}</span></div>`).join('')}</div><button class="btn np" style="background:#d62976;color:#fff;margin:6px 0 12px">＋ New post</button><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${IG.map((p,i)=>`<button class="ph" data-i="${i}" style="background:linear-gradient(135deg,hsl(${p.h},80%,65%),hsl(${p.h+50},80%,45%))">${p.e}</button>`).join('')}</div></div>`;
+    $$('.ph',b).forEach(x=>x.onclick=()=>openPost(+x.dataset.i));$('.np',b).onclick=newPost};
+  const openPost=i=>{const p=IG[i];b.innerHTML=`<div class="inner" style="max-width:520px"><button class="btn alt sm bk">← Grid</button><div class="card" style="margin-top:10px;padding:0;overflow:hidden"><div style="padding:10px"><b>${esc(p.u)}</b></div><div class="ph big" style="border-radius:0;font-size:120px;width:100%;background:linear-gradient(135deg,hsl(${p.h},80%,65%),hsl(${p.h+50},80%,45%))">${p.e}</div><div style="padding:10px"><button class="btn alt sm like ${p.me?'on':''}">♥ ${(p.likes+(p.me?1:0)).toLocaleString()}</button><p><b>${esc(p.u)}</b> ${esc(p.c)}</p><p class="tiny mute">Double-tap the photo to like</p></div></div></div>`;
+    $('.bk',b).onclick=grid;const t=()=>{p.me=!p.me;openPost(i)};$('.like',b).onclick=t;$('.big',b).ondblclick=()=>{if(!p.me)t()}};
+  const newPost=()=>{let e='🦆',h=50;b.innerHTML=`<div class="inner" style="max-width:520px"><button class="btn alt sm bk">← Grid</button><h3 style="margin:10px 0">New post</h3><div class="ph prev" style="width:200px;margin:0 auto;font-size:90px"></div><p>Pick a picture:</p><div class="swatches em">${['🦆','🐶','🐱','🌈','🍕','🚀','🌸','⚽','🎮','🏖️','🦄','🐸'].map(x=>`<button style="background:var(--panel);font-size:20px" data-e="${x}">${x}</button>`).join('')}</div><p>Color:</p><input type="range" min="0" max="359" value="50" class="hue" aria-label="Color" style="width:100%"><input class="field cap" placeholder="Write a caption…" style="width:100%;margin:10px 0"><button class="btn share" style="background:#d62976;color:#fff">Share</button></div>`;
+    const pv=()=>{const x=$('.prev',b);x.textContent=e;x.style.background=`linear-gradient(135deg,hsl(${h},80%,65%),hsl(${h+50},80%,45%))`};pv();
+    $$('.em button',b).forEach(x=>x.onclick=()=>{e=x.dataset.e;pv()});$('.hue',b).oninput=ev=>{h=+ev.target.value;pv()};$('.bk',b).onclick=grid;
+    $('.share',b).onclick=()=>{IG.unshift({e,h,u:'@you',c:$('.cap',b).value||'My new post!',likes:0,me:false});grid()}};
+  grid();
+});
+
+/* --- Snapchat --- */
+const SNAPS=[{from:'Duckie',e:'🦆',h:50},{from:'Max the Dog',e:'🐶',h:200}];
+app('snapchat','Snapchat','#f7c600','✦','Draw snaps, send them, and they vanish after viewing.','snapchat snap snaps camera draw friends disappear',b=>{
+  const menu=()=>{b.innerHTML=`<div class="inner" style="max-width:520px"><div class="tabs"><button class="chip on mk">📸 Make a snap</button></div><h3>Inbox</h3><div class="list ib" style="margin-top:8px"></div></div>`;
+    const ib=$('.ib',b);ib.innerHTML=SNAPS.length?SNAPS.map((s,i)=>`<button class="vitem" data-i="${i}"><span style="font-size:34px">🟥</span><div><b>${esc(s.from)}</b><span class="mute tiny">New snap · tap to view (it disappears!)</span></div></button>`).join(''):'<p class="mute">No new snaps. Send one to a friend and they might snap back!</p>';
+    $$('.vitem',ib).forEach(x=>x.onclick=()=>view(+x.dataset.i));$('.mk',b).onclick=make};
+  const view=i=>{const s=SNAPS.splice(i,1)[0];let n=5;b.innerHTML=`<div class="inner" style="max-width:360px;text-align:center"><div class="snapcv" style="display:grid;place-items:center;font-size:130px;background:${s.img?`url(${s.img}) center/cover`:`hsl(${s.h},80%,60%)`}">${s.img?'':s.e}</div><p>From <b>${esc(s.from)}</b> · disappears in <b class="n">5</b>s</p></div>`;
+    const id=every(()=>{n--;const el=$('.n',b);if(el)el.textContent=n;if(n<=0){clearInterval(id);menu()}},1000)};
+  const make=()=>{b.innerHTML=`<div class="inner" style="max-width:420px;display:grid;gap:10px"><canvas class="snapcv" width="600" height="800"></canvas><div class="swatches cols">${['#ff5470','#ffc83a','#12a089','#1877f2','#9146ff','#111111','#ffffff'].map((c,i)=>`<button data-c="${c}" style="background:${c}" class="${i?'':'on'}" aria-label="Color ${c}"></button>`).join('')}</div><div class="swatches st">${['😂','😎','❤️','🔥','🦆','🐶','🐱','⭐'].map(s=>`<button style="background:var(--panel);font-size:18px" data-s="${s}">${s}</button>`).join('')}</div><p class="hint">Draw with your finger or mouse. Tap a sticker, then tap the snap to place it.</p><div class="row" style="flex-wrap:wrap;justify-content:center"><button class="btn alt bg">🎨 Background</button><button class="btn alt clr">Clear</button></div><p style="margin:0">Send to:</p><div class="row fr" style="flex-wrap:wrap;justify-content:center">${KIK.map(f=>`<button class="chip" data-n="${f.n}">${f.e} ${esc(f.n)}</button>`).join('')}</div><button class="btn alt back2">← Inbox</button></div>`;
+    const cv=$('canvas',b),c=cv.getContext('2d');let col='#ff5470',st=null,bgH=rand(360),drawing=false;
+    const bg=()=>{c.fillStyle=`hsl(${bgH},80%,75%)`;c.fillRect(0,0,600,800)};bg();
+    const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*800]};
+    cv.onpointerdown=e=>{const[x,y]=pos(e);if(st){c.font='90px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(st,x,y);st=null;$$('.st button',b).forEach(z=>z.classList.remove('on'));return}drawing=true;c.beginPath();c.moveTo(x,y);cv.setPointerCapture(e.pointerId)};
+    cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pos(e);c.lineTo(x,y);c.strokeStyle=col;c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.stroke()};
+    cv.onpointerup=()=>drawing=false;
+    $$('.cols button',b).forEach(x=>x.onclick=()=>{col=x.dataset.c;$$('.cols button',b).forEach(z=>z.classList.toggle('on',z===x))});
+    $$('.st button',b).forEach(x=>x.onclick=()=>{st=x.dataset.s;$$('.st button',b).forEach(z=>z.classList.toggle('on',z===x))});
+    $('.bg',b).onclick=()=>{bgH=(bgH+60)%360;bg()};$('.clr',b).onclick=bg;$('.back2',b).onclick=menu;
+    $$('.fr .chip',b).forEach(x=>x.onclick=()=>{const n=x.dataset.n;x.textContent='✓ Sent to '+n;x.disabled=true;setTimeout(()=>{const f=KIK.find(k=>k.n===n);SNAPS.push({from:n,e:f.e,h:rand(360)})},4000)});
+  };
+  menu();
+});
+
+/* --- Music studio --- */
+app('music','Music','#ff3d7f','♫','A studio: play the piano and make beats.','music piano beat beats maker instrument studio drums',b=>{
+  b.innerHTML=`<div class="inner"><h3>Piano</h3><p class="hint" style="text-align:left">Click the keys or use your keyboard: A W S E D F T G Y H U J K</p><div class="row" style="margin:8px 0;flex-wrap:wrap"><label>Sound <select class="field wv" style="flex:none;padding:6px 12px">${['triangle','square','sine','sawtooth'].map(w=>`<option>${w}</option>`).join('')}</select></label></div><div class="pianowrap"><div class="piano"></div></div>
+  <h3 style="margin-top:20px">Beat maker</h3><div class="row" style="margin:8px 0;flex-wrap:wrap"><button class="btn bp">▶ Play beat</button><label>Speed <input type="range" min="70" max="160" value="110" class="bpm" aria-label="Speed"></label><button class="btn alt sm rnd">🎲 Random</button><button class="btn alt sm clr">Clear</button></div><div style="overflow-x:auto"><div class="seq"></div></div>
+  <h3 style="margin-top:20px">Drum pads</h3><div class="row pads" style="flex-wrap:wrap">${Object.keys(DRUM).map(k=>`<button class="btn alt" data-d="${k}" style="min-width:90px;min-height:70px">${k}</button>`).join('')}</div></div>`;
+  const keys='awsedftgyhujk',pn=$('.piano',b);let wave='triangle';$('.wv',b).onchange=e=>wave=e.target.value;
+  const notes=[];for(let i=0;i<25;i++)notes.push(60+i);
+  const whites=notes.filter(n=>![1,3,6,8,10].includes(n%12));
+  pn.innerHTML=whites.map(n=>`<div class="wk" data-n="${n}">${keys[notes.indexOf(n)]?.toUpperCase()||''}</div>`).join('');
+  notes.filter(n=>[1,3,6,8,10].includes(n%12)).forEach(n=>{const wi=whites.indexOf(n-1);pn.insertAdjacentHTML('beforeend',`<div class="bk" data-n="${n}" style="left:${(wi+1)/whites.length*100-2.5}%">${keys[notes.indexOf(n)]?.toUpperCase()||''}</div>`)});
+  const play=(n,el)=>{tone(mtof(n),0,.6,wave,.12);if(el){el.classList.add('down');setTimeout(()=>el.classList.remove('down'),180)}};
+  $$('.wk,.bk',pn).forEach(k=>k.onpointerdown=e=>{e.preventDefault();play(+k.dataset.n,k)});
+  on(window,'keydown',e=>{if(e.repeat||e.target.tagName==='INPUT')return;const i=keys.indexOf(e.key.toLowerCase());if(i>=0){const n=notes[i];play(n,$(`[data-n="${n}"]`,pn))}});
+  const rows=['kick','snare','hat','clap'],grid=rows.map((r,i)=>Array.from({length:16},(_,s)=>i===0?s%4===0:i===1?s%8===4:i===2?s%2===0:false));
+  const seq=$('.seq',b);const drawSeq=()=>{seq.innerHTML=rows.map((r,i)=>`<b>${r}</b>`+grid[i].map((v,s)=>`<button class="c ${v?'on':''}" data-r="${i}" data-s="${s}" aria-label="${r} step ${s+1}"></button>`).join('')).join('');
+    $$('.c',seq).forEach(x=>x.onclick=()=>{grid[x.dataset.r][x.dataset.s]^=1;x.classList.toggle('on')})};drawSeq();
+  let tm=null,step=0,next=0;const bpm=()=>+$('.bpm',b).value;
+  const tick=()=>{const a=ac(),dt=60/bpm()/4;while(next<a.currentTime+.1){const s=step%16;rows.forEach((r,i)=>{if(grid[i][s])DRUM[r](next)});const ss=s;setTimeout(()=>{$$('.c',seq).forEach(x=>x.classList.toggle('now',+x.dataset.s===ss))},Math.max(0,(next-a.currentTime)*1000));next+=dt;step++}};
+  const stop=()=>{clearInterval(tm);tm=null;$('.bp',b).textContent='▶ Play beat';$$('.c',seq).forEach(x=>x.classList.remove('now'))};
+  $('.bp',b).onclick=()=>{if(tm)return stop();ac();next=ac().currentTime+.05;step=0;tm=setInterval(tick,25);$('.bp',b).textContent='■ Stop'};
+  $('.rnd',b).onclick=()=>{grid.forEach((r,i)=>r.forEach((_,s)=>r[s]=Math.random()<[.3,.2,.5,.12][i]));grid[0][0]=true;drawSeq()};
+  $('.clr',b).onclick=()=>{grid.forEach(r=>r.fill(false));drawSeq()};
+  $$('.pads button',b).forEach(x=>x.onpointerdown=()=>DRUM[x.dataset.d](ac().currentTime));
+  onClose(()=>clearInterval(tm));
+});
+
+/* --- Spotify --- */
+app('spotify','Spotify','#1db954','≋','Play made-up songs, all synthesized live.','spotify songs music playlist listen audio',(b,startSong)=>{
+  const lists=[['Hype Ducks','Hype','🔥'],['Happy Pond','Happy','☀️'],['Chill Pond','Chill','🌙'],['Liked Songs','Liked','💚'],['All Songs','All','🎵']];
+  let cur='All',q='';
+  b.innerHTML=`<div class="inner"><form class="compose ss" style="padding:0 0 12px"><input placeholder="What do you want to listen to?" aria-label="Search songs"></form><div class="tabs">${lists.map(l=>`<button class="chip" data-m="${l[1]}">${l[2]} ${l[0]}</button>`).join('')}</div><div class="list sl"></div><div class="nowbar"><button class="btn pp" style="background:#1db954;color:#fff;min-width:56px">▶</button><button class="btn alt sm pv" aria-label="Previous">⏮</button><button class="btn alt sm nx" aria-label="Next">⏭</button><div style="flex:1;min-width:140px"><b class="nt">Pick a song</b><div class="vprog" style="margin-top:6px"><i style="background:#1db954"></i></div></div><span class="tiny mute tm"></span></div></div>`;
+  const listSongs=()=>SONGS.filter(s=>(cur==='All'||(cur==='Liked'?Player.liked.has(s.t):s.mood===cur))&&(s.t+' '+s.artist).toLowerCase().includes(q));
+  const draw=()=>{$$('.tabs .chip',b).forEach(c=>c.classList.toggle('on',c.dataset.m===cur));const ls=listSongs();
+    $('.sl',b).innerHTML=ls.length?ls.map(s=>`<div class="row card" style="padding:8px 12px"><button class="btn alt sm" data-p="${SONGS.indexOf(s)}" aria-label="Play ${esc(s.t)}">${Player.song===s&&Player.playing?'❚❚':'▶'}</button><div class="thumb" style="width:48px;aspect-ratio:1;font-size:24px;background:hsl(${s.hue},60%,50%)">${s.em}</div><div style="flex:1"><b>${esc(s.t)}</b><div class="tiny mute">${esc(s.artist)} · ${s.mood} · ${s.bpm} BPM</div></div><button class="btn alt sm like ${Player.liked.has(s.t)?'on':''}" data-l="${SONGS.indexOf(s)}" aria-label="Like">♥</button></div>`).join(''):'<p class="mute">No songs here yet. Tap ♥ on a song to add it to Liked Songs.</p>';
+    $$('[data-p]',b).forEach(x=>x.onclick=()=>{const s=SONGS[x.dataset.p];if(Player.song===s&&Player.playing)Player.pause();else Player.play(s);draw()});
+    $$('[data-l]',b).forEach(x=>x.onclick=()=>{const s=SONGS[x.dataset.l];Player.liked.has(s.t)?Player.liked.delete(s.t):Player.liked.add(s.t);draw()})};
+  const len=s=>TOTAL*60/s.bpm/4;
+  Player.cb=()=>{const s=Player.song;$('.pp',b).textContent=Player.playing?'❚❚':'▶';if(!s)return;$('.nt',b).textContent=s.t+' — '+s.artist;$('.nowbar .vprog i',b).style.width=Player.step/TOTAL*100+'%';$('.tm',b).textContent=fmt(Player.step*60/s.bpm/4)+' / '+fmt(len(s))};
+  const skip=d=>{const i=SONGS.indexOf(Player.song);Player.play(SONGS[(i+d+SONGS.length)%SONGS.length]);draw()};
+  Player.onend=()=>skip(1);
+  $('.pp',b).onclick=()=>{if(!Player.song)Player.play(SONGS[0]);else Player.playing?Player.pause():Player.play();draw()};
+  $('.nx',b).onclick=()=>skip(1);$('.pv',b).onclick=()=>skip(-1);
+  $('.nowbar .vprog',b).onclick=e=>{if(!Player.song)return;const r=e.currentTarget.getBoundingClientRect();Player.step=Math.floor((e.clientX-r.left)/r.width*TOTAL);Player.cb()};
+  $$('.tabs .chip',b).forEach(c=>c.onclick=()=>{cur=c.dataset.m;draw()});
+  $('.ss input',b).oninput=e=>{q=e.target.value.toLowerCase();draw()};$('.ss',b).onsubmit=e=>e.preventDefault();
+  if(startSong){Player.play(startSong)}draw();Player.cb();
+  onClose(()=>{Player.pause();Player.cb=null;Player.onend=null});
+});
+
+/* --- GeForce Now --- */
+app('geforce','GeForce Now','#76b900','▲','Stream the arcade games from the pretend “Duck Cloud”.','geforce now cloud gaming games nvidia stream play',b=>{
+  b.innerHTML=`<div class="inner"><div class="card" style="background:#111;color:#fff;border:0;margin-bottom:14px"><h3 style="color:#76b900">Duck Cloud Gaming</h3><p>Pick a game to “stream” it from our pretend servers. Status: <b style="color:#76b900">● All servers online</b></p></div><div class="cards">${GAMES.map((g,i)=>`<button class="poster" data-i="${i}" style="background:linear-gradient(160deg,#76b900,#0b1a00);aspect-ratio:4/3"><span class="tiny">Ready to stream</span><span class="em" style="margin:0">${g.e}</span><span>${esc(g.name)}</span></button>`).join('')}</div></div>`;
+  $$('.poster',b).forEach(x=>x.onclick=()=>{const g=GAMES[x.dataset.i];push('Connecting…','#76b900',bb=>{
+    bb.innerHTML=`<div class="game" style="padding-top:40px"><div style="font-size:60px">${g.e}</div><h3>Connecting to Duck Cloud…</h3><div class="loader"><i></i></div><p class="mute tiny st">Finding the closest server</p></div>`;
+    let p=0;const msgs=['Finding the closest server','Warming up the ducks','Loading '+g.name,'Almost ready!'];
+    const id=every(()=>{p+=12+rand(14);$('.loader i',bb).style.width=Math.min(100,p)+'%';$('.st',bb).textContent=msgs[Math.min(3,Math.floor(p/30))];if(p>=100){clearInterval(id);later(()=>{stack.pop();openGame(g.id,'#76b900')},300)}},180)})});
+});
+
+/* --- Games --- */
+const best={};
+const GAMES=[
+ {id:'snake',name:'Snake',e:'🐍',desc:'Eat apples, grow longer, don’t bite yourself.',kw:'snake classic arcade apple'},
+ {id:'flappy',name:'Flappy Duck',e:'🐥',desc:'Tap to flap through the pipes.',kw:'flappy bird duck tap fly'},
+ {id:'pong',name:'Pong',e:'🏓',desc:'Classic paddle game against the computer.',kw:'pong ping tennis paddle ball'},
+ {id:'memory',name:'Memory Match',e:'🧠',desc:'Flip cards and find all the pairs.',kw:'memory match cards pairs brain'},
+ {id:'ttt',name:'Tic-Tac-Toe',e:'⭕',desc:'Three in a row beats the computer — or a friend.',kw:'tic tac toe xo noughts crosses'},
+ {id:'whack',name:'Whack-a-Mole',e:'🔨',desc:'Bonk as many moles as you can in 30 seconds.',kw:'whack mole hammer hit'},
+ {id:'rps',name:'Rock Paper Scissors',e:'✂️',desc:'Best of luck against the computer.',kw:'rock paper scissors rps hand'},
+ {id:'g2048',name:'2048',e:'🔢',desc:'Slide tiles and combine numbers to reach 2048.',kw:'2048 numbers puzzle slide tiles'}];
+function gameGrid(el,color){el.innerHTML=`<div class="cards">${GAMES.map((g,i)=>`<button class="poster" data-i="${i}" style="aspect-ratio:4/3;background:linear-gradient(160deg,hsl(${hash(g.name)%360},70%,50%),hsl(${(hash(g.name)+60)%360},70%,28%))"><span class="tiny">Game</span><span class="em" style="margin:0">${g.e}</span><span>${esc(g.name)}</span></button>`).join('')}</div>`;
+  $$('.poster',el).forEach(x=>x.onclick=()=>openGame(GAMES[x.dataset.i].id,color))}
+function openGame(id,color='#ff8a1f'){const g=GAMES.find(x=>x.id===id);push(g.e+' '+g.name,color,b=>GAMEFN[id](b))}
+app('games','Games','#ff8a1f','✚','An arcade of games made from scratch.','games game arcade play fun',b=>{b.innerHTML='<div class="inner"></div>';gameGrid($('.inner',b),'#ff8a1f')});
+function sizeCanvas(cv,W,H){const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.aspectRatio=W+'/'+H;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+const dpadHTML=`<div class="dpad"><span></span><button data-d="0,-1" aria-label="Up">▲</button><span></span><button data-d="-1,0" aria-label="Left">◀</button><span></span><button data-d="1,0" aria-label="Right">▶</button><span></span><button data-d="0,1" aria-label="Down">▼</button><span></span></div>`;
+function bindDirs(root,target,fn){
+  $$('.dpad button',root).forEach(x=>x.onclick=()=>{const[a,c]=x.dataset.d.split(',').map(Number);fn(a,c)});
+  on(window,'keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key.length===1?e.key.toLowerCase():e.key];if(m&&e.target.tagName!=='INPUT'){e.preventDefault();fn(...m)}});
+  let sx,sy;target.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  target.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;Math.abs(dx)>Math.abs(dy)?fn(Math.sign(dx),0):fn(0,Math.sign(dy))});
+}
+const GAMEFN={
+ snake(b){const N=18,S=20,W=N*S;b.innerHTML=`<div class="game"><div class="hud"><span>Score <b class="sc">0</b></span><span>Best <b class="bs">${best.snake||0}</b></span><button class="btn sm go">Start</button></div><canvas></canvas>${dpadHTML}<p class="hint">Arrow keys, WASD, swipe or the buttons.</p></div>`;
+  const cv=$('canvas',b),c=sizeCanvas(cv,W,W);let sn,dir,nd,food,alive=false,score=0,tm=null;
+  const place=()=>{do{food={x:rand(N),y:rand(N)}}while(sn.some(p=>p.x===food.x&&p.y===food.y))};
+  const draw=msg=>{c.fillStyle='#10273a';c.fillRect(0,0,W,W);c.fillStyle='#163650';for(let x=0;x<N;x++)for(let y=0;y<N;y++)if((x+y)%2)c.fillRect(x*S,y*S,S,S);
+    c.font=`${S-2}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('🍎',food.x*S+S/2,food.y*S+S/2+1);
+    sn.forEach((p,i)=>{c.fillStyle=i?`hsl(${140-i*2},70%,${50-i*.5}%)`:'#7CFC8A';c.beginPath();c.roundRect?c.roundRect(p.x*S+1,p.y*S+1,S-2,S-2,6):c.rect(p.x*S+1,p.y*S+1,S-2,S-2);c.fill()});
+    if(msg){c.fillStyle='#000a';c.fillRect(0,W/2-30,W,60);c.fillStyle='#fff';c.font='600 22px Fredoka';c.fillText(msg,W/2,W/2)}};
+  const reset=()=>{sn=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir={x:1,y:0};nd=dir;score=0;place();$('.sc',b).textContent=0};
+  const die=()=>{alive=false;clearInterval(tm);beep(140,.3,'sawtooth');best.snake=Math.max(best.snake||0,score);$('.bs',b).textContent=best.snake;draw('Game over! Score '+score);$('.go',b).textContent='Play again'};
+  const step=()=>{dir=nd;const h={x:sn[0].x+dir.x,y:sn[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(p=>p.x===h.x&&p.y===h.y))return die();sn.unshift(h);if(h.x===food.x&&h.y===food.y){score++;$('.sc',b).textContent=score;beep(660,.06);place()}else sn.pop();draw()};
+  const start=()=>{reset();alive=true;clearInterval(tm);tm=setInterval(step,120);draw()};
+  reset();draw('Press Start');$('.go',b).onclick=start;
+  bindDirs(b,cv,(x,y)=>{if(!alive){start();return}if(x===-dir.x&&y===-dir.y)return;nd={x,y}});onClose(()=>clearInterval(tm))},
+ flappy(b){const W=320,H=480;b.innerHTML=`<div class="game"><div class="hud"><span>Score <b class="sc">0</b></span><span>Best <b class="bs">${best.flappy||0}</b></span></div><canvas style="max-width:360px"></canvas><p class="hint">Tap, click, or press Space to flap.</p></div>`;
+  const cv=$('canvas',b),c=sizeCanvas(cv,W,H);let st='ready',y,vy,pipes,score,tmr,gx=0;
+  const reset=()=>{y=H/2;vy=0;pipes=[];score=0;tmr=0;$('.sc',b).textContent=0};reset();
+  const flap=()=>{if(st==='over'){reset();st='ready';return}st='play';vy=-330;beep(880,.05,'triangle')};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});on(window,'keydown',e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();flap()}});
+  loop(dt=>{gx=(gx+(st==='over'?0:90*dt))%40;
+    if(st==='play'){vy+=980*dt;y+=vy*dt;tmr-=dt;if(tmr<=0){tmr=1.5;pipes.push({x:W,g:90+Math.random()*(H-260),s:false})}
+      pipes.forEach(p=>{p.x-=120*dt;if(!p.s&&p.x+50<70){p.s=true;score++;$('.sc',b).textContent=score;beep(1200,.05)}});pipes=pipes.filter(p=>p.x>-60);
+      const hit=y>H-40||y<0||pipes.some(p=>70+14>p.x&&70-14<p.x+50&&(y-12<p.g||y+12>p.g+140));if(hit){st='over';beep(120,.4,'sawtooth');best.flappy=Math.max(best.flappy||0,score);$('.bs',b).textContent=best.flappy}}
+    else if(st==='ready'){y=H/2+Math.sin(performance.now()/300)*8}
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5ec8ff');g.addColorStop(1,'#bfeaff');c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.fillStyle='#fff';[[60,80],[220,130],[150,50]].forEach(([x,yy])=>{c.beginPath();c.arc(x,yy,18,0,7);c.arc(x+20,yy,22,0,7);c.arc(x+42,yy,16,0,7);c.fill()});
+    pipes.forEach(p=>{c.fillStyle='#3cb043';c.fillRect(p.x,0,50,p.g);c.fillRect(p.x,p.g+140,50,H);c.fillStyle='#2a8a31';c.fillRect(p.x-4,p.g-20,58,20);c.fillRect(p.x-4,p.g+140,58,20)});
+    c.fillStyle='#d9a441';c.fillRect(0,H-40,W,40);c.fillStyle='#6abf4b';for(let x=-gx;x<W;x+=40)c.fillRect(x,H-40,20,8);
+    c.save();c.translate(70,y);c.rotate(Math.max(-.5,Math.min(1,vy/500)));c.fillStyle='#ffc83a';c.beginPath();c.ellipse(0,0,16,13,0,0,7);c.fill();c.fillStyle='#ffdf7a';c.beginPath();c.ellipse(-4,3,8,5,0,0,7);c.fill();c.fillStyle='#ff8a1f';c.beginPath();c.moveTo(13,-2);c.lineTo(24,2);c.lineTo(13,6);c.fill();c.fillStyle='#000';c.beginPath();c.arc(7,-4,2.5,0,7);c.fill();c.restore();
+    c.fillStyle='#fff';c.strokeStyle='#0008';c.lineWidth=4;c.textAlign='center';c.font='700 40px Fredoka';c.strokeText(score,W/2,60);c.fillText(score,W/2,60);
+    if(st!=='play'){c.font='600 22px Fredoka';const m=st==='ready'?'Tap to start':'Game over — tap to retry';c.strokeText(m,W/2,H/2-60);c.fillText(m,W/2,H/2-60)}})},
+ pong(b){const W=480,H=320;b.innerHTML=`<div class="game"><div class="hud"><span>You <b class="p1">0</b></span><span>CPU <b class="p2">0</b></span><button class="btn sm go">Start</button></div><canvas></canvas><p class="hint">Move your mouse or finger over the table, or use ↑ ↓. First to 5 wins.</p></div>`;
+  const cv=$('canvas',b),c=sizeCanvas(cv,W,H);let py=H/2,cy=H/2,bx,by,vx,vy,s1=0,s2=0,run=false,keys={},msg='Press Start';
+  const serve=d=>{bx=W/2;by=H/2;vx=220*d;vy=(Math.random()-.5)*240};serve(1);
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();py=(e.clientY-r.top)/r.height*H});
+  on(window,'keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();keys[e.key]=true}});on(window,'keyup',e=>keys[e.key]=false);
+  $('.go',b).onclick=()=>{s1=s2=0;$('.p1',b).textContent=0;$('.p2',b).textContent=0;serve(1);run=true;msg=''};
+  loop(dt=>{if(keys.ArrowUp)py-=300*dt;if(keys.ArrowDown)py+=300*dt;py=Math.max(30,Math.min(H-30,py));
+    if(run){cy+=Math.sign(by-cy)*Math.min(Math.abs(by-cy),200*dt);bx+=vx*dt;by+=vy*dt;if(by<6||by>H-6){vy*=-1;by=Math.max(6,Math.min(H-6,by))}
+      if(bx<26&&bx>14&&Math.abs(by-py)<34&&vx<0){vx=-vx*1.06;vy+=(by-py)*5;beep(500,.04)}
+      if(bx>W-26&&bx<W-14&&Math.abs(by-cy)<34&&vx>0){vx=-vx*1.06;vy+=(by-cy)*5;beep(400,.04)}
+      if(bx<0){s2++;$('.p2',b).textContent=s2;serve(1)}if(bx>W){s1++;$('.p1',b).textContent=s1;serve(-1);beep(800,.1)}
+      if(s1>=5||s2>=5){run=false;msg=s1>=5?'You win! 🎉':'CPU wins — try again!'}}
+    c.fillStyle='#10273a';c.fillRect(0,0,W,H);c.fillStyle='#ffffff30';for(let y=0;y<H;y+=20)c.fillRect(W/2-2,y,4,10);
+    c.fillStyle='#ffc83a';c.fillRect(10,py-30,10,60);c.fillStyle='#ff5470';c.fillRect(W-20,cy-30,10,60);c.fillStyle='#fff';c.beginPath();c.arc(bx,by,7,0,7);c.fill();
+    if(msg){c.font='600 24px Fredoka';c.textAlign='center';c.fillText(msg,W/2,H/2-40)}})},
+ memory(b){const em=['🐶','🐱','🦆','🍕','🚀','🌈','🐸','⚽'];let cards,open=[],moves=0,done=0,lock=false;
+  const start=()=>{cards=[...em,...em].sort(()=>Math.random()-.5).map(e=>({e,up:false,done:false}));open=[];moves=0;done=0;draw()};
+  const draw=()=>{b.innerHTML=`<div class="game"><div class="hud"><span>Moves <b>${moves}</b></span><span>Pairs <b>${done}/8</b></span><button class="btn sm go">New game</button></div><div class="mem">${cards.map((c,i)=>`<button data-i="${i}" class="${c.up?'up':''} ${c.done?'done':''}" aria-label="Card">${c.up||c.done?c.e:'?'}</button>`).join('')}</div>${done===8?`<h3>You found them all in ${moves} moves! 🎉</h3>`:''}</div>`;
+    $('.go',b).onclick=start;$$('.mem button',b).forEach(x=>x.onclick=()=>flip(+x.dataset.i))};
+  const flip=i=>{const c=cards[i];if(lock||c.up||c.done)return;c.up=true;open.push(i);beep(600,.04);if(open.length===2){moves++;const[a,d]=open;if(cards[a].e===cards[d].e){cards[a].done=cards[d].done=true;cards[a].up=cards[d].up=false;done++;open=[];beep(900,.1)}else{lock=true;later(()=>{cards[a].up=cards[d].up=false;open=[];lock=false;draw()},700)}}draw()};start()},
+ ttt(b){let bd,turn,mode='cpu',over;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=s=>{for(const[a,c,d]of L)if(s[a]&&s[a]===s[c]&&s[a]===s[d])return s[a];return s.every(Boolean)?'draw':null};
+  const mm=(s,p)=>{const w=win(s);if(w==='O')return{v:1};if(w==='X')return{v:-1};if(w==='draw')return{v:0};let bestM=null;s.forEach((x,i)=>{if(x)return;s[i]=p;const r=mm(s,p==='O'?'X':'O');s[i]=null;if(!bestM||(p==='O'?r.v>bestM.v:r.v<bestM.v))bestM={v:r.v,i}});return bestM};
+  const start=()=>{bd=Array(9).fill(null);turn='X';over=null;draw()};
+  const draw=()=>{const w=win(bd);b.innerHTML=`<div class="game"><div class="hud"><button class="chip ${mode==='cpu'?'on':''}" data-m="cpu">vs Computer</button><button class="chip ${mode==='2p'?'on':''}" data-m="2p">2 Players</button><button class="btn sm go">Restart</button></div><h3>${w?(w==='draw'?'It’s a draw!':w+' wins! 🎉'):turn+'’s turn'}</h3><div class="ttt">${bd.map((x,i)=>`<button data-i="${i}" style="color:${x==='X'?'var(--coral)':'var(--teal)'}" aria-label="Square ${i+1}">${x||''}</button>`).join('')}</div></div>`;
+    $('.go',b).onclick=start;$$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;start()});$$('.ttt button',b).forEach(x=>x.onclick=()=>move(+x.dataset.i))};
+  const move=i=>{if(bd[i]||win(bd))return;bd[i]=turn;beep(turn==='X'?500:700,.05);turn=turn==='X'?'O':'X';draw();if(mode==='cpu'&&turn==='O'&&!win(bd))later(()=>{const m=Math.random()<.15?{i:bd.map((x,j)=>x?null:j).filter(x=>x!==null)[0]}:mm(bd,'O');bd[m.i]='O';turn='X';beep(700,.05);draw()},350)};start()},
+ whack(b){let score=0,time=30,run=false,mole=-1;b.innerHTML=`<div class="game"><div class="hud"><span>Score <b class="sc">0</b></span><span>Time <b class="tm">30</b></span><span>Best <b class="bs">${best.whack||0}</b></span><button class="btn sm go">Start</button></div><div class="holes">${Array.from({length:9},(_,i)=>`<button data-i="${i}" aria-label="Hole ${i+1}"></button>`).join('')}</div></div>`;
+  const holes=$$('.holes button',b);let t1,t2;
+  const pop=()=>{holes.forEach(h=>h.textContent='');if(!run)return;mole=rand(9);holes[mole].textContent='🐹'};
+  holes.forEach((h,i)=>h.onclick=()=>{if(run&&i===mole){score++;$('.sc',b).textContent=score;h.textContent='💥';mole=-1;beep(300,.08,'square')}});
+  $('.go',b).onclick=()=>{score=0;time=30;run=true;$('.sc',b).textContent=0;clearInterval(t1);clearInterval(t2);t1=setInterval(pop,750);t2=setInterval(()=>{time--;$('.tm',b).textContent=time;if(time<=0){run=false;clearInterval(t1);clearInterval(t2);pop();best.whack=Math.max(best.whack||0,score);$('.bs',b).textContent=best.whack;$('.go',b).textContent='Play again'}},1000);pop()};
+  onClose(()=>{clearInterval(t1);clearInterval(t2)})},
+ rps(b){let me=0,cpu=0;const opts=[['rock','🪨'],['paper','📄'],['scissors','✂️']];
+  b.innerHTML=`<div class="game"><div class="hud"><span>You <b class="a">0</b></span><span>Computer <b class="c">0</b></span></div><div class="row" style="font-size:80px;gap:30px"><span class="ym">❔</span><span style="font-size:24px">vs</span><span class="cm">❔</span></div><h3 class="res">Pick one!</h3><div class="row">${opts.map((o,i)=>`<button class="btn alt" data-i="${i}" style="font-size:34px;min-width:84px;min-height:84px" aria-label="${o[0]}">${o[1]}</button>`).join('')}</div></div>`;
+  $$('[data-i]',b).forEach(x=>x.onclick=()=>{const i=+x.dataset.i,j=rand(3);$('.ym',b).textContent=opts[i][1];$('.cm',b).textContent=opts[j][1];const r=(i-j+3)%3;if(r===1){me++;$('.res',b).textContent='You win! '+opts[i][0]+' beats '+opts[j][0];beep(800,.1)}else if(r===2){cpu++;$('.res',b).textContent='Computer wins — '+opts[j][0]+' beats '+opts[i][0];beep(200,.15)}else $('.res',b).textContent='Tie!';$('.a',b).textContent=me;$('.c',b).textContent=cpu})},
+ g2048(b){let g,score;const start=()=>{g=Array(16).fill(0);score=0;add();add();draw()};
+  const add=()=>{const e=g.map((v,i)=>v?null:i).filter(x=>x!==null);if(e.length)g[pick(e)]=Math.random()<.9?2:4};
+  const col=v=>v?`hsl(${40-Math.log2(v)*4},90%,${88-Math.log2(v)*4}%)`:'var(--panel2)';
+  const draw=()=>{const moves=canMove();b.innerHTML=`<div class="game"><div class="hud"><span>Score <b>${score}</b></span><span>Best <b>${best.g2048=Math.max(best.g2048||0,score)}</b></span><button class="btn sm go">New game</button></div><div class="board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(360px,100%);background:var(--panel);padding:8px;border-radius:16px;touch-action:none">${g.map(v=>`<div style="aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:${v>=1024?20:v>=128?24:30}px;background:${col(v)};color:#3a2a10">${v||''}</div>`).join('')}</div>${moves?'':'<h3>No more moves! Press New game.</h3>'}${g.includes(2048)?'<h3>2048! You did it! 🎉</h3>':''}${dpadHTML}<p class="hint">Arrow keys, WASD, swipe or the buttons.</p></div>`;
+    $('.go',b).onclick=start;$$('.dpad button',b).forEach(x=>x.onclick=()=>{const[a,c]=x.dataset.d.split(',').map(Number);slide(a,c)});const bd=$('.board',b);let sx,sy;bd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});bd.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;Math.abs(dx)>Math.abs(dy)?slide(Math.sign(dx),0):slide(0,Math.sign(dy))})};
+  const line=a=>{const f=a.filter(Boolean);for(let i=0;i<f.length-1;i++)if(f[i]===f[i+1]){f[i]*=2;score+=f[i];f.splice(i+1,1)}while(f.length<4)f.push(0);return f};
+  const slide=(dx,dy)=>{const old=g.join();for(let k=0;k<4;k++){let idx=[0,1,2,3].map(j=>dx?k*4+j:j*4+k);if(dx>0||dy>0)idx.reverse();const r=line(idx.map(i=>g[i]));idx.forEach((i,j)=>g[i]=r[j])}if(g.join()!==old){add();beep(520,.03)}draw()};
+  const canMove=()=>g.includes(0)||g.some((v,i)=>(i%4<3&&v===g[i+1])||(i<12&&v===g[i+4]));
+  on(window,'keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key.length===1?e.key.toLowerCase():e.key];if(m){e.preventDefault();slide(...m)}});start()}
+};
+
+/* --- Paint --- */
+app('paint','Paint','#ff9f1c','✎','Draw anything with brushes and colors.','paint draw drawing art sketch color',b=>{
+  b.innerHTML=`<div class="inner" style="display:grid;gap:10px;max-width:760px"><div class="swatches cols">${['#111111','#ff5470','#ff9f1c','#ffc83a','#12a089','#1877f2','#9146ff','#8b5a2b','#ffffff'].map((c,i)=>`<button data-c="${c}" style="background:${c}" class="${i?'':'on'}" aria-label="Color ${c}"></button>`).join('')}<input type="color" class="cc" aria-label="Custom color" style="width:44px;height:36px;border:0;background:none"></div><div class="row" style="flex-wrap:wrap;justify-content:center"><label>Size <input type="range" min="2" max="40" value="8" class="sz" aria-label="Brush size"></label><button class="btn alt sm er">Eraser</button><button class="btn alt sm un">Undo</button><button class="btn alt sm clr">Clear</button></div><canvas width="1200" height="800" style="width:100%;aspect-ratio:3/2;background:#fff;border-radius:16px;touch-action:none"></canvas></div>`;
+  const cv=$('canvas',b),c=cv.getContext('2d');let col='#111111',er=false,dr=false;const hist=[];c.fillStyle='#fff';c.fillRect(0,0,1200,800);
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1200,(e.clientY-r.top)/r.height*800]};
+  cv.onpointerdown=e=>{hist.push(c.getImageData(0,0,1200,800));if(hist.length>20)hist.shift();dr=true;const[x,y]=pos(e);c.beginPath();c.moveTo(x,y);c.lineTo(x+.1,y);stroke();cv.setPointerCapture(e.pointerId)};
+  const stroke=()=>{c.strokeStyle=er?'#fff':col;c.lineWidth=+$('.sz',b).value*2;c.lineCap=c.lineJoin='round';c.stroke()};
+  cv.onpointermove=e=>{if(!dr)return;const[x,y]=pos(e);c.lineTo(x,y);stroke()};cv.onpointerup=()=>dr=false;
+  $$('.cols button',b).forEach(x=>x.onclick=()=>{col=x.dataset.c;er=false;$('.er',b).classList.add('alt');$$('.cols button',b).forEach(z=>z.classList.toggle('on',z===x))});
+  $('.cc',b).oninput=e=>{col=e.target.value;er=false};
+  $('.er',b).onclick=e=>{er=!er;e.target.classList.toggle('alt',!er)};$('.un',b).onclick=()=>{const h=hist.pop();if(h)c.putImageData(h,0,0)};$('.clr',b).onclick=()=>{hist.push(c.getImageData(0,0,1200,800));c.fillStyle='#fff';c.fillRect(0,0,1200,800)};
+});
+
+/* --- Calculator --- */
+app('calculator','Calculator','#4f5bd5','±','Do math fast.','calculator calc math numbers add multiply',b=>{
+  let ex='';b.innerHTML=`<div class="calc"><div class="screen"><div class="tiny mute ex">&nbsp;</div><div class="out">0</div></div>${['C','(',')','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','⌫','='].map(k=>`<button class="${k==='='?'eq':''}">${k}</button>`).join('')}</div>`;
+  const out=$('.out',b),exe=$('.ex',b);const press=k=>{if(k==='C')ex='';else if(k==='⌫')ex=ex.slice(0,-1);else if(k==='='){try{const v=calc(ex);exe.textContent=ex+' =';ex=String(v)}catch(e){exe.textContent='Oops, check that math'}}else ex+=k;out.textContent=ex||'0'};
+  $$('.calc button',b).forEach(x=>x.onclick=()=>press(x.textContent));
+  on(window,'keydown',e=>{const k=e.key;if(/^[\d.()+\-]$/.test(k))press(k);else if(k==='*')press('×');else if(k==='/'){e.preventDefault();press('÷')}else if(k==='Enter'||k==='=')press('=');else if(k==='Backspace')press('⌫')});
+});
+
+/* --- Notes --- */
+const NOTES=[{t:'Ideas',b:'Build a pillow fort. Teach the dog a new trick.'}];
+app('notes','Notes','#f4b400','≡','Jot things down (they stay private and vanish when you close the page).','notes note write list todo',b=>{
+  const draw=()=>{b.innerHTML=`<div class="inner" style="max-width:640px"><p class="tiny mute">🔒 Notes stay on this screen only and disappear when you close the page.</p><form class="card nn" style="display:grid;gap:8px"><input class="field" placeholder="Title" aria-label="Title"><textarea class="field" rows="3" placeholder="Write something…" aria-label="Note"></textarea><button class="btn" style="justify-self:end">Save note</button></form><div class="list" style="margin-top:12px">${NOTES.map((n,i)=>`<div class="card"><div class="row"><b style="flex:1">${esc(n.t||'Untitled')}</b><button class="btn alt sm" data-d="${i}" aria-label="Delete note">🗑</button></div><p style="white-space:pre-wrap;margin:6px 0 0">${esc(n.b)}</p></div>`).join('')||'<p class="mute">No notes yet.</p>'}</div></div>`;
+    $('.nn',b).onsubmit=e=>{e.preventDefault();const t=$('input',e.target).value,bd=$('textarea',e.target).value;if(t.trim()||bd.trim()){NOTES.unshift({t,b:bd});draw()}};$$('[data-d]',b).forEach(x=>x.onclick=()=>{NOTES.splice(+x.dataset.d,1);draw()})};draw()});
+
+/* --- Clock --- */
+app('clock','Clock','#2d3748','◷','Clock, timer and stopwatch.','clock time timer stopwatch alarm',b=>{
+  b.innerHTML=`<div class="inner" style="max-width:640px;display:grid;gap:14px;text-align:center"><div class="card"><div class="tiny mute dt"></div><div class="now" style="font-size:clamp(40px,10vw,72px);font-weight:700"></div></div>
+  <div class="card"><h3>Timer</h3><div class="row" style="justify-content:center;margin:10px 0"><input type="number" class="field mn" value="1" min="0" max="99" aria-label="Minutes" style="flex:none;width:90px"> min <input type="number" class="field sc" value="0" min="0" max="59" aria-label="Seconds" style="flex:none;width:90px"> sec</div><div class="tl" style="font-size:44px;font-weight:700">1:00</div><div class="row" style="justify-content:center"><button class="btn ts">Start</button><button class="btn alt tr">Reset</button></div></div>
+  <div class="card"><h3>Stopwatch</h3><div class="sw" style="font-size:44px;font-weight:700">0:00.0</div><div class="row" style="justify-content:center"><button class="btn ss">Start</button><button class="btn alt lp">Lap</button><button class="btn alt sr">Reset</button></div><div class="laps tiny"></div></div></div>`;
+  const tickClock=()=>{const d=new Date();$('.now',b).textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'});$('.dt',b).textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})};tickClock();every(tickClock,1000);
+  let left=60,trun=false;const tset=()=>{left=(+$('.mn',b).value||0)*60+(+$('.sc',b).value||0);$('.tl',b).textContent=fmt(left)};
+  $('.mn',b).oninput=tset;$('.sc',b).oninput=tset;$('.ts',b).onclick=e=>{ac();trun=!trun;e.target.textContent=trun?'Pause':'Start'};$('.tr',b).onclick=()=>{trun=false;$('.ts',b).textContent='Start';tset()};
+  every(()=>{if(!trun)return;left--;$('.tl',b).textContent=fmt(left);if(left<=0){trun=false;$('.ts',b).textContent='Start';$('.tl',b).textContent='⏰ Time’s up!';[0,.25,.5,.75].forEach(d=>tone(880,ac().currentTime+d,.2,'square',.1))}},1000);
+  let swt=0,swr=false,last=0;const laps=[];const show=()=>{const s=swt/1000;$('.sw',b).textContent=Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor(s*10%10)};
+  loop(()=>{if(swr){const n=performance.now();swt+=n-last;last=n;show()}});
+  $('.ss',b).onclick=e=>{swr=!swr;last=performance.now();e.target.textContent=swr?'Stop':'Start'};$('.sr',b).onclick=()=>{swt=0;laps.length=0;$('.laps',b).innerHTML='';show()};
+  $('.lp',b).onclick=()=>{laps.unshift($('.sw',b).textContent);$('.laps',b).innerHTML=laps.map((l,i)=>`Lap ${laps.length-i}: ${l}`).join('<br>')};
+});
+
+/* --- Weather --- */
+function forecast(){const r=rng(hash(new Date().toDateString())),ic=[['☀️','Sunny'],['⛅','Partly cloudy'],['🌧️','Rainy — ducks love it'],['⛈️','Stormy'],['🌤️','Mostly sunny'],['❄️','Snow flurries']];const d=new Date();return Array.from({length:7},(_,i)=>{const w=pick2(ic,r),hi=Math.round(40+r()*35);return{day:i?new Date(d.getTime()+i*864e5).toLocaleDateString([], {weekday:'short'}):'Today',e:w[0],t:w[1],hi,lo:hi-8-Math.round(r()*10)}})}
+const pick2=(a,r)=>a[Math.floor(r()*a.length)];
+app('weather','Weather','#2b9df4','☀','Pretend forecast for Duckville.','weather forecast rain sun temperature snow',b=>{
+  const f=forecast();b.innerHTML=`<div class="inner" style="max-width:720px"><div class="card" style="background:linear-gradient(135deg,#2b9df4,#7fd0ff);color:#fff;border:0;text-align:center"><div>Duckville (a made-up town)</div><div style="font-size:90px">${f[0].e}</div><div style="font-size:56px;font-weight:700">${f[0].hi}°F</div><div>${f[0].t} · Low ${f[0].lo}°</div><div class="tiny">Pond temperature: ${f[0].lo-6}° · Duck mood: ${f[0].e==='🌧️'?'thrilled':'content'}</div></div><div class="cards" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(90px,1fr))">${f.slice(1).map(d=>`<div class="card" style="text-align:center"><b>${d.day}</b><div style="font-size:36px">${d.e}</div><div>${d.hi}° / <span class="mute">${d.lo}°</span></div></div>`).join('')}</div><p class="tiny mute">Made-up weather — Little Ducks doesn’t connect to the internet, so this is a pretend forecast.</p></div>`});
+
+/* ---------- real sites ---------- */
+/* real-site links removed: every app runs inside Little Ducks */
+/* ---------- home grids ---------- */
+$('#appgrid').innerHTML=APPS.map(a=>{const ico=`<div class="ico" style="background:${a.color};${a.id==='instagram'?'background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)':''};${a.id==='snapchat'?'color:#111':''};font-size:${a.glyph.length>2?20:28}px">${esc(a.glyph)}</div><span>${esc(a.name)}</span>`;
+  return `<button class="tile" data-id="${a.id}">${ico}</button>`}).join('');
+$('#gamegrid').innerHTML=GAMES.map(g=>`<button class="tile" data-g="${g.id}"><div class="ico" style="background:hsl(${hash(g.name)%360},70%,50%)">${g.e}</div><span>${esc(g.name)}</span></button>`).join('');
+$$('#appgrid button.tile').forEach(t=>t.onclick=()=>{const a=APPS.find(x=>x.id===t.dataset.id);$('#q').value=a.name;openApp(a.id)});
+$$('#gamegrid .tile').forEach(t=>t.onclick=()=>{const g=GAMES.find(x=>x.id===t.dataset.g);$('#q').value=g.name;logSearch(g.name);openGame(g.id)});
+
+/* ---------- Little Ducks search ---------- */
+const IDX=[];
+APPS.forEach(a=>IDX.push(a.href?{type:'App',title:a.name,url:a.href.replace('https://',''),href:a.href,snip:'Open the real '+a.name+' website.',kw:a.kw,go:()=>{}}:{type:'App',title:a.name,url:'ducks://apps/'+slug(a.name),snip:a.desc,kw:a.kw,go:()=>openApp(a.id)}));
+GAMES.forEach(g=>IDX.push({type:'Game',title:g.name,url:'ducks://games/'+slug(g.name),snip:g.desc,kw:'game games play '+g.kw,go:()=>openGame(g.id)}));
+MOVIES.forEach(m=>IDX.push({type:'Movie',title:m.t,url:'ducks://netflix/'+slug(m.t),snip:`${m.g} · ${m.y} · ${m.d}`,kw:'movie film watch '+m.g,go:()=>openTitle(m,'#b20710')}));
+SERIES.forEach(s=>IDX.push({type:'Series',title:s.t,url:'ducks://stremio/'+slug(s.t),snip:s.d,kw:'show series episodes anime watch '+(s.tags||''),go:()=>openTitle(s,s===ONEPIECE?'#b20710':'#7b5bf5')}));
+VIDEOS.forEach(v=>IDX.push({type:'Video',title:v.t,url:'ducks://youtube/'+slug(v.t),snip:`${v.ch} · ${v.v} views`,kw:'video watch '+v.ch+' '+(v.tags||''),go:()=>openVideo(v)}));
+REALVIDS.forEach(v=>IDX.push({type:'Video',title:v.t,url:ytWatch(v).replace('https://www.',''),snip:(isTT(v)?'Real TikTok video':'Real YouTube video · '+v.cat),kw:(isTT(v)?'tiktok ':'youtube ')+'real video gaming games fortnite challenge '+v.cat,go:()=>openReal(v)}));
+STREAMS.forEach(s=>IDX.push({type:'Live',title:s.t+' — '+s.sub,url:'ducks://twitch/'+slug(s.t),snip:'Live now on Twitch · '+s.cat,kw:'live stream twitch '+s.cat+' '+(s.tags||''),go:()=>openStream(s)}));
+SONGS.forEach(s=>IDX.push({type:'Song',title:s.t,url:'ducks://spotify/'+slug(s.t),snip:`${s.artist} · ${s.mood} song`,kw:'song music listen '+s.artist+' '+s.mood,go:()=>openApp('spotify',s)}));
+PAGES.forEach(p=>IDX.push({type:'Page',title:p.t,url:'ducks://pages/'+slug(p.t),snip:p.p[0],kw:p.kw,page:p,go:()=>openPage(p)}));
+const STOP=new Set('the a an of to is are was what whats how for in on and me my i you show play open find about do does can please with who why where when it this that be some get'.split(' '));
+function searchIndex(q){q=q.toLowerCase().trim();if(!q)return[];const words=q.split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
+  return IDX.map(e=>{const t=e.title.toLowerCase(),tw=t.split(/[^a-z0-9]+/),hay=(t+' '+e.kw+' '+e.snip).toLowerCase().split(/[^a-z0-9]+/);let s=0;
+    if(t===q)s+=100;else if(t.startsWith(q))s+=50;else if(q.length>2&&t.includes(q))s+=30;
+    for(const w of words){if(tw.includes(w))s+=12;else if(hay.includes(w))s+=6;else if(w.length>=3&&hay.some(x=>x.startsWith(w)))s+=4;else if(w.length>=4&&hay.some(x=>x.length>=3&&Math.abs(x.length-w.length)<=1&&lev(x,w)<=1))s+=3}
+    return{e,s}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s)}
+const FACTS={
+apple:'🍎 Apples grow on trees and come in thousands of kinds. They float in water because they are about a quarter air.',banana:'🍌 Bananas grow in big bunches called hands, and they are technically berries.',orange:'🍊 Oranges are full of vitamin C. The color orange was named after the fruit.',strawberry:'🍓 Strawberries wear their seeds on the outside — about 200 per berry.',watermelon:'🍉 Watermelons are over 90% water, which makes them a great summer snack.',chocolate:'🍫 Chocolate is made from cacao beans that grow in pods on cacao trees.',candy:'🍬 Candy is mostly sugar. Brushing your teeth after eating it keeps cavities away.',cookie:'🍪 Cookies started as little test cakes bakers used to check oven heat.',cake:'🎂 Birthday cakes with candles go back hundreds of years.','ice cream':'🍦 Ice cream is frozen cream, sugar and flavor, churned so it stays smooth.',taco:'🌮 Tacos come from Mexico and can be filled with almost anything.',burger:'🍔 A hamburger is a cooked patty in a bun — usually beef, but there are veggie ones too.',sushi:'🍣 Sushi is a Japanese food made with seasoned rice, often with fish or vegetables.',pasta:'🍝 Pasta comes in hundreds of shapes, from spaghetti to bow ties.',
+lion:'🦁 Lions live in groups called prides, and a lion’s roar can be heard about 8 km away.',tiger:'🐯 Tigers are the biggest cats, and no two tigers have the same stripes.',elephant:'🐘 Elephants are the largest land animals and use their trunks to smell, drink and grab.',giraffe:'🦒 Giraffes are the tallest animals; their necks have the same number of bones as ours — seven.',monkey:'🐒 Monkeys use their hands and often their tails to swing through trees.',bear:'🐻 Many bears sleep through winter in dens, living on stored body fat.',panda:'🐼 Giant pandas eat bamboo for up to 14 hours a day.',penguin:'🐧 Penguins can’t fly, but they are amazing swimmers.',owl:'🦉 Owls can turn their heads about three-quarters of the way around.',frog:'🐸 Frogs start life as tadpoles that live in water and breathe with gills.',snake:'🐍 Snakes smell with their tongues and have no eyelids.',horse:'🐴 Horses can sleep standing up.',cow:'🐮 Cows have one stomach with four parts, and they have best friends.',pig:'🐷 Pigs are very smart — smarter than many dogs.',chicken:'🐔 Chickens are close living relatives of dinosaurs like T. rex.',rabbit:'🐰 Rabbits’ teeth never stop growing, so they chew a lot.',hamster:'🐹 Hamsters stuff food into their cheek pouches to carry home.',turtle:'🐢 Turtles have been around since the time of the dinosaurs.',octopus:'🐙 An octopus has three hearts, blue blood and eight arms.',whale:'🐳 The blue whale is the biggest animal that has ever lived.',dolphin:'🐬 Dolphins talk with clicks and whistles and sleep with half their brain at a time.',bee:'🐝 Bees make honey from flower nectar and dance to tell friends where flowers are.',butterfly:'🦋 Butterflies start as caterpillars and change inside a chrysalis.',spider:'🕷️ Spiders spin silk that is stronger than steel of the same thickness.',ant:'🐜 Ants can carry many times their own body weight.',unicorn:'🦄 Unicorns are magical horses from old stories, each with one spiral horn.',dragon:'🐉 Dragons appear in legends all over the world — some breathe fire, some bring rain.',
+sun:'☀️ The Sun is a star. About a million Earths could fit inside it.',moon:'🌙 The Moon has no air, so astronaut footprints there can last for millions of years.',earth:'🌍 Earth is the only planet we know of with life. About 70% of it is covered by water.',mars:'🔴 Mars is called the Red Planet because its dust is full of rusty iron.',jupiter:'🪐 Jupiter is the biggest planet and has a storm bigger than Earth.',saturn:'🪐 Saturn’s rings are made of ice and rock, and it is light enough to float in a giant bathtub.',star:'⭐ Stars are giant balls of hot gas. The closest one to us is the Sun.',planet:'🪐 There are eight planets in our solar system.',rocket:'🚀 Rockets push hot gas down so they can shoot up into space.',astronaut:'👨‍🚀 Astronauts float in space because they are falling around Earth all the time.',alien:'👽 No one has found aliens yet, but scientists are looking with big telescopes.',
+ocean:'🌊 The ocean covers most of Earth and is home to millions of kinds of life.',rain:'🌧️ Rain falls when tiny water drops in clouds join together and get heavy.',snow:'❄️ Every snowflake has six sides.',tornado:'🌪️ Tornadoes are spinning columns of air that reach from a storm down to the ground.',lightning:'⚡ Lightning is hotter than the surface of the Sun.',earthquake:'🌎 Earthquakes happen when huge pieces of Earth’s crust slip past each other.',mountain:'⛰️ Mount Everest is the tallest mountain above sea level.',desert:'🏜️ Deserts get very little rain. Antarctica counts as the biggest desert!',forest:'🌳 Forests make much of the oxygen we breathe.',tree:'🌳 You can tell a tree’s age by counting rings in its trunk.',flower:'🌸 Flowers use color and smell to attract bees and butterflies.',river:'🏞️ The Nile and the Amazon are the two longest rivers in the world.',
+car:'🚗 The first cars were built more than 130 years ago.',train:'🚆 Some bullet trains can go over 300 km/h.',plane:'✈️ Planes fly because their wings push air down and lift them up.',boat:'⛵ Sailboats use the wind to move across water.',bike:'🚲 Riding a bike is great exercise — always wear a helmet!',robot:'🤖 Robots sense, decide and move, all from instructions in code.',computer:'💻 Computers think using tiny switches that are either on (1) or off (0).',phone:'📱 Smartphones are tiny computers that also make calls.',internet:'🌐 The internet connects computers all around the world. (Little Ducks doesn’t use it!)',video:'🎬 Videos are many pictures shown quickly, one after another.',game:'🎮 Video games mix art, music, stories and code. Try the Games arcade on this page!',minecraft:'⛏️ That’s a block-building game. Check out the Games arcade here for games made from scratch.',
+soccer:'⚽ Soccer is the most popular sport in the world.',basketball:'🏀 Basketball was invented in 1891 using peach baskets as hoops.',football:'🏈 American football teams have 11 players on the field at a time.',baseball:'⚾ A baseball has 108 double stitches.',swimming:'🏊 Swimming uses almost every muscle in your body.',dance:'💃 Dancing is a fun way to move to music, and every culture has its own dances.',music:'🎵 Music is made of rhythm, melody and harmony. Try the Music app here to make beats.',piano:'🎹 A standard piano has 88 keys.',guitar:'🎸 Most guitars have six strings.',drawing:'✏️ Start drawings with simple shapes like circles and boxes, then add details.',
+school:'🏫 School is where you learn reading, math, science and more — and see friends.',math:'➗ Type a math problem like 25*4 into Little Ducks and it will solve it.',reading:'📚 Reading every day makes you a stronger reader and writer.',science:'🔬 Science is how we test ideas to learn how the world works.',history:'📜 History is the story of what happened in the past.',pyramid:'🔺 The Great Pyramid of Giza is over 4,500 years old.',castle:'🏰 Castles were built with thick walls and towers to protect people inside.',pirate:'🏴‍☠️ Pirates sailed the seas long ago, and some really did bury treasure.',ninja:'🥷 Ninjas were secret agents in old Japan, known for being sneaky and quiet.',knight:'🛡️ Knights wore armor and rode horses in the Middle Ages.',ghost:'👻 Ghost stories are told all over the world, especially around campfires.',halloween:'🎃 Halloween is on October 31st — costumes, pumpkins and candy!',christmas:'🎄 Christmas is on December 25th, with trees, lights and presents.',birthday:'🎂 Happy birthday! Everyone on Earth has one each year.',summer:'🏖️ Summer is the warmest season of the year.',winter:'⛄ Winter is the coldest season, with snow in many places.',
+heart:'❤️ Your heart beats about 100,000 times a day.',brain:'🧠 Your brain controls everything you do, even while you sleep.',teeth:'🦷 Kids have 20 baby teeth; adults have 32.',sleep:'😴 Kids need about 9 to 12 hours of sleep a night to grow.',water:'💧 Drinking water helps your body and brain work their best.',color:'🎨 The three primary colors of paint are red, yellow and blue.',rainbow:'🌈 Rainbows have seven colors: red, orange, yellow, green, blue, indigo and violet.',money:'💰 Coins and paper money replaced trading things long ago.',king:'👑 Kings and queens lead some countries, often passing the crown down the family.',friend:'🤝 Good friends are kind, listen and have fun together.',love:'❤️ Love is caring a lot about someone — family, friends or pets.',duck:'🦆 Ducks have waterproof feathers and webbed feet. Quack!',dog:'🐶 Dogs have super noses and love walks, play and treats.',cat:'🐱 Cats purr, climb and land on their feet.',shark:'🦈 Sharks have been around for over 400 million years.',dinosaur:'🦖 Dinosaurs lived for about 165 million years. Birds are their living relatives.',volcano:'🌋 Volcanoes let melted rock from deep inside Earth come out as lava.',space:'🪐 Space is huge, quiet and full of stars, planets and galaxies.',pizza:'🍕 Pizza comes from Naples, Italy.'};
+const ALIAS={doggy:'dog',puppy:'dog',puppies:'dog',kitty:'cat',kitten:'cat',kittens:'cat',dino:'dinosaur',trex:'dinosaur',bunny:'rabbit',bicycle:'bike',airplane:'plane',automobile:'car',icecream:'ice cream'};
+function factFor(q){const l=q.toLowerCase();for(const k of Object.keys(FACTS))if(k.includes(' ')&&l.includes(k))return k;
+  for(let w of l.split(/[^a-z0-9]+/)){if(!w||STOP.has(w))continue;w=ALIAS[w]||w;if(FACTS[w])return w;const s=w.replace(/(es|s)$/,'');if(FACTS[s])return s;if(FACTS[w.replace(/s$/,'')])return w.replace(/s$/,'')}return null}
+function didYouMean(q){const vocab=new Set([...Object.keys(FACTS),...IDX.flatMap(e=>e.title.toLowerCase().split(/[^a-z0-9]+/))].filter(w=>w.length>2));let changed=false;
+  const out=q.toLowerCase().split(/\s+/).map(w=>{if(w.length<4||vocab.has(w)||STOP.has(w))return w;let bestW=w,bd=3;vocab.forEach(v=>{if(Math.abs(v.length-w.length)>2)return;const d=lev(v,w);if(d<bd){bd=d;bestW=v}});if(bestW!==w)changed=true;return bestW}).join(' ');return changed?out:null}
+function instant(q){const l=q.toLowerCase().trim().replace(/[?!]+$/,''),mq=l.replace(/^(what is|what's|whats|calculate)\s+/,'');
+  const ap=APPS.find(a=>a.name.toLowerCase()===l);if(ap)return{h:'App in Little Ducks',big:esc(ap.name),txt:ap.desc,appid:ap.id};
+  if(isMath(mq)){try{return{h:'Calculator',big:`${esc(mq)} = ${calc(mq)}`}}catch(e){}}
+  if(/^(what time|time|current time|time now)/.test(l))return{h:'Time right now',big:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};
+  if(/^(date|today|what day|todays date|today's date)/.test(l))return{h:'Today',big:new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'})};
+  if(/flip (a )?coin|coin flip/.test(l))return{h:'Coin flip',big:Math.random()<.5?'🪙 Heads':'🪙 Tails',again:1};
+  if(/roll (a )?(die|dice)|dice roll/.test(l))return{h:'Dice roll',big:'🎲 '+(1+rand(6)),again:1};
+  if(/random number/.test(l))return{h:'Random number (1–100)',big:String(1+rand(100)),again:1};
+  if(/joke/.test(l))return{h:'Here’s a joke',big:'',txt:pick(JOKES),again:1};
+  if(/weather|forecast/.test(l)){const f=forecast()[0];return{h:'Duckville weather (pretend)',big:`${f.e} ${f.hi}°F`,txt:f.t,app:'weather'}}
+  if(/(dog|cat).*(fight|win|vs)|(fight|vs).*(dog|cat)/.test(l))return{h:'The big fight',big:'🐶 💥 🐱',txt:'Still going. Experts say the cat has a height advantage (the fridge).'};
+  if(/^(hi|hello|hey)\b/.test(l))return{h:'Little Ducks says',big:'Quack! 👋',txt:'Hi! Search for apps, games, movies, songs, or anything you’re curious about.'};
+  const fk=factFor(l);if(fk){const f=FACTS[fk];return{h:'Little Ducks knows',big:esc(f.split(' ')[0]+' '+fk.replace(/\b\w/g,c=>c.toUpperCase())),txt:f.slice(f.indexOf(' ')+1)}}
+  return null}
+const GEN_FACTS=w=>{const fk=factFor(w),W=w[0].toUpperCase()+w.slice(1),r=rng(hash(w));const ideas=[`Fun idea: draw “${w}” in the Paint app.`,`Fun idea: write a note about ${w} in the Notes app.`,`Fun idea: ask the Claude app for a poem about ${w}.`];
+  return [fk?FACTS[fk]:`${W} is something lots of people are curious about. Little Ducks is a small search engine that lives inside this page, so it keeps its own notes instead of searching the internet.`,
+   `Here’s what the ducks put together: “${w}” has ${w.replace(/\s/g,'').length} letters${/\s/.test(w)?' and '+w.split(/\s+/).length+' words':''}, and it starts with the letter ${W[0]}.`,
+   ideas[Math.floor(r()*ideas.length)],`Want a story? Ask the Claude or ChatGPT app inside Little Ducks below.`]};
+function genPage(q){const words=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);const e=words.map(w=>EMO[w]||EMO[w.replace(/s$/,'')]).filter(Boolean);return{t:q.replace(/\b\w/g,c=>c.toUpperCase())+' — Duck Notes',em:e.join('')||'🦆❓',p:GEN_FACTS(q),gen:true,q}}
+function openPage(p){push('Little Ducks','#12a089',b=>{
+  const rel=p.gen?searchIndex(p.q).slice(0,4):searchIndex(p.kw.split(' ')[0]).filter(r=>r.e.page!==p).slice(0,4);
+  b.innerHTML=`<div class="inner" style="max-width:760px"><article class="card"><div style="font-size:70px">${p.em}</div><p class="tiny" style="color:var(--teal);margin:0">ducks://pages/${esc(slug(p.t))}</p><h3 style="font-size:32px;margin:6px 0 10px">${esc(p.t)}</h3>${p.p.map(x=>`<p>${esc(x)}</p>`).join('')}${p.gen?`<button class="btn ask">Ask Claude about “${esc(p.q)}”</button>`:''}</article>${rel.length?`<h3 style="margin:16px 0 6px">Related</h3><div class="rel"></div>`:''}<p class="tiny mute">Little Ducks page — written for this site.</p></div>`;
+  if(rel.length)renderResults($('.rel',b),rel.map(r=>r.e));
+  const ask=$('.ask',b);if(ask)ask.onclick=()=>{const log=CHATS.Claude||(CHATS.Claude=[{me:false,t:'Hi! Ask me anything.'}]);log.push({me:true,t:'Tell me about '+p.q},{me:false,t:botReply('tell me a story about '+p.q,'Claude')});openApp('claude')};
+})}
+function renderResults(el,list){el.innerHTML=list.map((e,i)=>{const inner=`<span class="u">${esc(e.url)} · ${e.type}</span><b>${esc(e.title)}</b><span class="mute">${esc(e.snip.length>150?e.snip.slice(0,150)+'…':e.snip)}</span>`;return e.href?`<a class="result" href="${e.href}" target="_blank" rel="noopener">${inner}</a>`:`<button class="result" data-i="${i}">${inner}</button>`}).join('');$$('button.result',el).forEach(x=>x.onclick=()=>list[x.dataset.i].go())}
+let HIST=[];
+function logSearch(q){q=q.trim();if(!q)return;HIST=[q,...HIST.filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,12);drawHist()}
+function drawHist(){const h=$('#hist');h.innerHTML=HIST.length?`<span class="tiny mute">Recent (private):</span>${HIST.map((q,i)=>`<button class="chip" data-i="${i}">🕘 ${esc(q)}</button>`).join('')}<button class="chip clr" style="margin-left:auto">Clear history</button>`:`<span class="tiny mute">Try:</span>${['dog vs cat','One Piece','snake game','12*12','flip a coin','space','lofi','joke'].map(s=>`<button class="chip try">${esc(s)}</button>`).join('')}`;
+  $$('#hist [data-i]').forEach(x=>x.onclick=()=>doSearch(HIST[x.dataset.i]));$$('#hist .try').forEach(x=>x.onclick=()=>doSearch(x.textContent));const c=$('#hist .clr');if(c)c.onclick=()=>{HIST=[];drawHist()}}
+drawHist();
+function doSearch(q,noLog){q=q.trim();if(!q)return;if(!noLog)logSearch(q);$('#q').value=q;$('#sugg').hidden=true;
+  push('Little Ducks','#12a089',b=>{
+    let filter='All';const res=searchIndex(q),ia=instant(q);
+    const draw=()=>{const groups={All:()=>true,'Apps & games':e=>e.type==='App'||e.type==='Game','Watch':e=>['Movie','Series','Video','Live'].includes(e.type),'Music':e=>e.type==='Song','Pages':e=>e.type==='Page'};
+      const list=res.map(r=>r.e).filter(groups[filter]);
+      $('.tabs',b).innerHTML=Object.keys(groups).map(k=>`<button class="chip ${k===filter?'on':''}">${k}</button>`).join('');$$('.tabs .chip',b).forEach(c=>c.onclick=()=>{filter=c.textContent;draw()});
+      const out=$('.res',b);if(list.length)renderResults(out,list);else{out.innerHTML='';}
+      const gp=genPage(q);if(filter==='All'||filter==='Pages'){out.insertAdjacentHTML('beforeend',`<button class="result gen"><span class="u">ducks://notes/${esc(slug(q))} · Page</span><b>${esc(gp.t)}</b><span class="mute">A quick Duck Notes page about “${esc(q)}”, plus related things to explore.</span></button>`);$('.gen',out).onclick=()=>openPage(gp)}
+      $('.cnt',b).textContent=`About ${list.length+(filter==='All'||filter==='Pages'?1:0)} results · searched privately on this page`};
+    b.innerHTML=`<div class="inner" style="max-width:820px"><form class="sform rs" style="margin-bottom:10px"><span style="font-size:24px">🦆</span><input value="${esc(q)}" aria-label="Search Little Ducks"><button class="btn go">Search</button></form><div class="tabs"></div><p class="tiny mute cnt" style="margin:0 0 8px"></p><div class="ia"></div><div class="res list"></div></div>`;
+    if(ia){$('.ia',b).innerHTML=`<div class="answer"><div class="tiny mute">${esc(ia.h)}</div>${ia.big?`<div class="big">${ia.big}</div>`:''}${ia.txt?`<p style="margin:4px 0 0;font-size:18px">${esc(ia.txt)}</p>`:''}${ia.again?'<button class="btn sm alt ag" style="margin-top:8px">Again</button>':''}${ia.app?'<button class="btn sm alt op" style="margin-top:8px">Open Weather app</button>':''}${ia.appid?`<button class="btn oa" style="margin-top:10px">Open ${ia.big}</button>`:''}</div>`;const ag=$('.ag',b);if(ag)ag.onclick=()=>{back();doSearch(q)};const op=$('.op',b);if(op)op.onclick=()=>openApp(ia.app);const oa=$('.oa',b);if(oa)oa.onclick=()=>openApp(ia.appid)}
+    const dym=res.length<2?didYouMean(q):null;if(dym){$('.ia',b).insertAdjacentHTML('afterbegin',`<p>Did you mean <button class="chip dym">${esc(dym)}</button>?</p>`);$('.dym',b).onclick=()=>{back();doSearch(dym)}}
+    $('.rs',b).onsubmit=e=>{e.preventDefault();const v=$('input',e.target).value;if(v.trim()){back();doSearch(v)}};
+    draw();
+  })}
+const qi=$('#q'),sg=$('#sugg');let sel=-1;
+$('#sform').onsubmit=e=>{e.preventDefault();const s=$$('button',sg)[sel];if(!sg.hidden&&s){s.click();return}doSearch(qi.value)};
+qi.oninput=()=>{sel=-1;const v=qi.value.trim();if(!v){sg.hidden=true;return}const r=searchIndex(v).slice(0,6);if(!r.length){sg.hidden=true;return}
+  sg.innerHTML=r.map((x,i)=>x.e.href?`<a href="${x.e.href}" target="_blank" rel="noopener"><span>${esc(x.e.title)}</span><small>Real site ↗</small></a>`:`<button type="button" data-i="${i}"><span>${esc(x.e.title)}</span><small>${x.e.type}</small></button>`).join('');sg.hidden=false;
+  $$('a',sg).forEach(x=>x.onclick=()=>{sg.hidden=true});
+  $$('button',sg).forEach(x=>x.onclick=()=>{const e=r[x.dataset.i].e;logSearch(e.title);qi.value=e.title;sg.hidden=true;e.go()})};
+qi.onkeydown=e=>{const bs=$$('button',sg);if(sg.hidden||!bs.length)return;if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%bs.length}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+bs.length)%bs.length}else if(e.key==='Escape'){sg.hidden=true;return}else return;bs.forEach((b,i)=>b.classList.toggle('on',i===sel))};
+document.addEventListener('click',e=>{if(!e.target.closest('.sbar'))sg.hidden=true});
+}
+</script>
+</body>
+</html>
